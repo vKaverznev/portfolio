@@ -92,7 +92,7 @@ h1{font:800 clamp(35px,9.2vw,62px)/1.02 var(--sans);letter-spacing:-.02em;text-w
 @media (max-width:559px){.fares .w,.fares .u{display:none}.fares .n{display:inline}.fares th,.fares td{padding-left:8px}.fares tbody th{font-size:16px}.fares .own input{width:74px}}
 @media (max-width:370px){.fares tbody th{font-size:15px}.fares .p{font-size:16px}}
 .note{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--grey)}
-@media (min-width:560px){.acts{grid-template-columns:auto auto;justify-content:start}}
+@media (min-width:560px){.acts{display:flex;flex-wrap:wrap}.acts .btn{white-space:nowrap}}
 @media (min-width:980px){.hero{padding:44px 0 40px}.hero .wrap{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:60px;align-items:start}}
 </style>
 <section class="hero">
@@ -224,7 +224,7 @@ h1{font:800 clamp(35px,9.2vw,62px)/1.02 var(--sans);letter-spacing:-.02em;text-w
 .send{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .result{grid-column:1/-1;font-size:15.5px;padding:10px 12px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
 .result.bad{border-color:#B3170F;color:#B3170F}
-@media (min-width:760px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}.f.wide{grid-column:auto}.send{grid-template-columns:auto auto auto;justify-content:start}}
+@media (min-width:760px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}.f.wide{grid-column:auto}.send{display:flex;flex-wrap:wrap}.send .btn{white-space:nowrap}}
 </style>
 <section class="sec order" id="zayavka">
   <div class="wrap">
