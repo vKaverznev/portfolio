@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План возврата прибыли</title>
+<meta name="claude:search" content="Разбор тестового задания для компании грузоперевозок: куда ушла прибыль и какие шесть шагов её возвращают. На странице графики комиссии и расходов на рекламу по месяцам, сравнение безналичного и наличного заказа, интерактивный расчёт эффекта каждого шага и план на 90 дней. Светлая страница с инфографикой, аналитический лендинг.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/golos-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/golos-text-latin-400-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2010-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/golos-text-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B4, U+20B8, U+20BD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/golos-text-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/golos-text-latin-500-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2010-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/golos-text-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B4, U+20B8, U+20BD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/golos-text-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/golos-text-latin-600-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2010-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/golos-text-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B4, U+20B8, U+20BD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/golos-text-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/golos-text-latin-700-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2010-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/golos-text-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B4, U+20B8, U+20BD}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-800-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-167, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020}
+</style>
+<style>
+/* Идея: страница читается как журнал диспетчера. Крупные цифры узким шрифтом, линейки вместо карточек, жёлтый маркер только на главных числах. Синий везде означает безнал. */
+:root{--paper:#FFFFFF;--sheet:#F2F4F7;--ink:#14213D;--muted:#55627A;--rule:rgba(20,33,61,.16);--blue:#257DE0;--cash:#908A7D;--yellow:#FFD60A;--good:#0B7A1F;--bad:#C92A2B;--grid:#E4E8EE;
+--display:'Sofia Sans Extra Condensed','Arial Narrow','Roboto Condensed',sans-serif;--body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,60px)}
+h3{font-size:30px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.sec{padding:60px 0}
+.lead{max-width:62ch;margin-top:14px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+mark{background:linear-gradient(transparent 12%,var(--yellow) 12% 92%,transparent 92%);color:inherit;padding:0 .12em}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule);font-size:14px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top a{text-underline-offset:4px}
+.hero{padding:44px 0 56px}
+.hero h1{font-size:clamp(50px,10vw,96px);font-weight:900;max-width:14ch}
+@media (min-width:860px){.hero h1{max-width:22ch}}
+.hero .lead{font-size:19px;color:var(--ink);max-width:56ch}
+.drop{margin-top:34px;display:grid;gap:14px;max-width:860px}
+.drop .row{display:grid;gap:4px}
+.drop .cap{font-size:15px;color:var(--muted)}
+.drop .bar{display:flex;align-items:center;gap:12px}
+.drop .bar i{display:block;height:44px;border-radius:0 4px 4px 0;background:var(--ink)}
+.drop .bar.now i{background:var(--bad)}
+.drop .bar b{font:900 44px/1 var(--display);white-space:nowrap}
+.drop .src{font-size:14px;color:var(--muted);margin-top:4px}
+</style>
+<div class="top"><div class="wrap">
+  <span>Тестовое задание. Компания грузоперевозок, Москва</span>
+  <nav aria-label="Разделы"><a href="#what">Что случилось</a><a href="#why">Почему</a><a href="#ads">Реклама</a><a href="#plan">План</a><a href="#sites">Сайты</a><a href="#data">Данные</a></nav>
+</div></div>
+<header class="hero">
+  <div class="wrap">
+    <h1>За год собственник потерял две трети дохода</h1>
+    <p class="lead">Причин две. Комиссия с безналичных заказов упала на 63%, а расход на Яндекс Директ вырос на 16%. Шесть шагов ниже возвращают от 300 до 400 тысяч рублей в год.</p>
+    <div class="drop" role="img" aria-label="Собственнику осталось 428 тысяч рублей за январь–октябрь 2025 года и 138 тысяч за январь–октябрь 2026 года">
+      <div class="row"><span class="cap">Январь–октябрь 2025</span><div class="bar"><i style="width:calc((100% - 190px) * 1)"></i><b class="num">428 тыс. ₽</b></div></div>
+      <div class="row"><span class="cap">Январь–октябрь 2026</span><div class="bar now"><i style="width:calc((100% - 190px) * .323)"></i><b class="num">138 тыс. ₽</b></div></div>
+      <p class="src">Столько остаётся собственнику после зарплаты диспетчера и рекламы.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.what{background:var(--sheet)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:2px;display:block}
+.legend i.line{height:3px;width:20px;border-radius:2px}
+.chart{position:relative;margin-top:10px;background:var(--paper);padding:14px 12px 8px;border-radius:4px}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;white-space:nowrap;z-index:5;transform:translate(-50%,-100%)}
+.tip b{display:block;font-weight:600;margin-bottom:2px}
+.tview{margin-top:10px;font-size:14px}
+.tview summary{cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.tview .scroll{overflow-x:auto;margin-top:10px}
+.tview table{border-collapse:collapse;min-width:420px;background:var(--paper)}
+.tview th,.tview td{padding:6px 12px;border-bottom:1px solid var(--rule);text-align:right}
+.tview th:first-child,.tview td:first-child{text-align:left}
+.facts{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:0;border-top:3px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.facts b{font:900 clamp(44px,8vw,60px)/.9 var(--display)}
+.facts span{color:var(--muted)}
+.facts strong{color:var(--ink);font-weight:600}
+@media (min-width:860px){.facts{grid-template-columns:repeat(3,1fr);column-gap:36px}.facts li{grid-template-columns:1fr;border-bottom:0}}
+</style>
+<section class="sec what" id="what">
+  <div class="wrap">
+    <h2>Что случилось</h2>
+    <p class="lead">Компания работает как диспетчерская. Её доход — комиссия с заказов, которые выполняют привлечённые водители и грузчики. С января 2026 года безналичная часть этой комиссии резко сократилась.</p>
+    <div class="legend" aria-hidden="true"><span><i style="background:var(--blue)"></i>Комиссия с безналичных заказов</span><span><i style="background:var(--cash)"></i>Комиссия с наличных заказов</span><span><i class="line" style="background:var(--ink)"></i>Расход на Яндекс Директ</span><span style="color:var(--muted)">тыс. ₽ в месяц</span></div>
+    <div class="chart"><div id="mainChart"></div><div class="tip" id="tip" hidden></div></div>
+    <details class="tview"><summary>Показать цифры таблицей</summary><div class="scroll"><table class="num" id="mainTable"></table></div></details>
+    <ul class="facts">
+      <li><b class="num">−63%</b><span><strong>Комиссия с безнала.</strong> Было 106 тыс. ₽ в месяц, стало 39. За десять месяцев это минус 667 тыс. ₽.</span></li>
+      <li><b class="num">+16%</b><span><strong>Расход на Директ.</strong> 258 тыс. ₽ за десять месяцев. Реклама забирает 47% комиссии, год назад забирала 19%.</span></li>
+      <li><b class="num">4 из 10</b><span><strong>Месяцев в минус.</strong> В марте, апреле, июне и октябре доля собственника не покрыла рекламу.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.ruble{margin-top:30px;display:grid;gap:26px}
+.ord{display:grid;gap:8px}
+.ord h3{font-size:28px}
+.ord .line{display:flex;height:46px;gap:2px}
+.ord .line i{display:block;height:100%}
+.ord .drv{background:#D5DAE2}
+.ord .tax{background:repeating-linear-gradient(135deg,#C92A2B 0 5px,#E9A3A3 5px 10px)}
+.ord .us{border-radius:0 4px 4px 0}
+.ord .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--muted)}
+.ord .key span{display:inline-flex;align-items:center;gap:7px}
+.ord .key i{width:12px;height:12px;display:block;border-radius:2px}
+.ord .key b{color:var(--ink);font-weight:600}
+.ord .res{font:900 clamp(40px,7vw,54px)/1 var(--display)}
+.ord .res small{font:500 15px/1.3 var(--body);color:var(--muted);margin-left:8px}
+.hyp{margin-top:34px;border-left:6px solid var(--yellow);padding:6px 0 6px 18px;max-width:70ch}
+.hyp b{font-weight:600}
+</style>
+<section class="sec" id="why">
+  <div class="wrap">
+    <h2>Почему безнал важнее наличных</h2>
+    <p class="lead">С безналичного заказа компания оставляет себе почти вдвое больше. Поэтому потеря корпоративных клиентов бьёт по прибыли сильнее, чем рост наличных заказов её возвращает.</p>
+    <div class="ruble">
+      <div class="ord">
+        <h3>Безналичный заказ на 10 000 ₽</h3>
+        <div class="line" aria-hidden="true"><i class="drv" style="flex:68.6"></i><i class="tax" style="flex:8"></i><i class="us" style="flex:23.4;background:var(--blue)"></i></div>
+        <div class="key num"><span><i class="drv"></i>Водителю <b>6 860 ₽</b></span><span><i class="tax"></i>Удержание 8% с оборота <b>800 ₽</b></span><span><i style="background:var(--blue)"></i>Компании</span></div>
+        <div class="res num">2 340 ₽<small>остаётся компании</small></div>
+      </div>
+      <div class="ord">
+        <h3>Наличный заказ на 10 000 ₽</h3>
+        <div class="line" aria-hidden="true"><i class="drv" style="flex:87.6"></i><i class="us" style="flex:12.4;background:var(--cash)"></i></div>
+        <div class="key num"><span><i class="drv"></i>Водителю <b>8 760 ₽</b></span><span><i style="background:var(--cash)"></i>Компании</span></div>
+        <div class="res num">1 240 ₽<small>остаётся компании</small></div>
+      </div>
+    </div>
+    <p class="hyp"><b>Гипотеза, которую проверит обзвон клиентов.</b> С 1 января 2026 года НДС вырос с 20 до 22%. Доля компании в безналичном чеке за тот же год выросла с 27,7 до 31,4%. Похоже, безнал подорожал для клиента: часть клиентов ушла, часть перешла на наличные. Наличный оборот вырос в 2,2 раза.</p>
+  </div>
+</section>
+
+<style>
+.ads{background:var(--sheet)}
+.two{display:grid;gap:26px;margin-top:26px}
+.mini{background:var(--paper);padding:16px 14px 10px;border-radius:4px;position:relative}
+.mini h3{font-size:26px}
+.mini p{font-size:14px;color:var(--muted);margin-top:2px}
+.mini svg{display:block;width:100%;height:auto;margin-top:8px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.eye{margin-top:34px;display:grid;gap:22px;align-items:center}
+.phone{background:var(--yellow);border:3px solid var(--ink);border-radius:18px;padding:20px 18px;max-width:380px}
+.phone .n{font:900 clamp(32px,9.5vw,44px)/1 var(--display);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.phone button{border:0;background:var(--ink);border-radius:10px;width:58px;height:44px;display:grid;place-items:center;cursor:pointer;flex:none}
+.phone .cnt{margin-top:14px;background:var(--paper);border-radius:8px;padding:10px 12px;font-size:15px}
+.phone .cnt b{font:900 30px/1 var(--display);margin-left:6px}
+.phone .after{margin-top:8px;font-size:14px}
+.eye h3{font-size:34px}
+.eye p{margin-top:10px;color:var(--muted);max-width:56ch}
+@media (min-width:860px){.eye{grid-template-columns:380px 1fr;gap:48px}}
+.more{list-style:none;margin:34px 0 0;padding:0;border-top:3px solid var(--ink)}
+.more li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.more b{font:900 38px/1 var(--display)}
+.more span{color:var(--muted)}
+@media (max-width:520px){.more li,.facts li{grid-template-columns:1fr}}
+</style>
+<section class="sec ads" id="ads">
+  <div class="wrap">
+    <h2>Реклама: платим вдвое больше за то же</h2>
+    <p class="lead">Весь бюджет идёт в поисковые кампании Директа. За полтора года клик подорожал в 2,2 раза, а конверсий столько же, сколько было.</p>
+    <div class="two">
+      <div class="mini"><h3>Цена клика на поиске, ₽</h3><p>По полугодиям</p><div id="cpcChart"></div></div>
+      <div class="mini"><h3>Конверсии с поиска</h3><p>По полугодиям</p><div id="convChart"></div></div>
+    </div>
+    <div class="eye">
+      <div class="phone">
+        <div class="n num"><span id="eyeNum">8 (926) 424-39-</span><button type="button" id="eyeBtn" aria-label="Показать номер полностью"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M1 11C5 4 11 1 17 1s12 3 16 10c-4 7-10 10-16 10S5 18 1 11z" fill="#fff"/><circle cx="17" cy="11" r="6" fill="#14213D"/><circle cx="19" cy="9" r="2" fill="#fff"/></svg></button></div>
+        <div class="cnt num">Конверсий в отчёте Директа:<b id="eyeCnt">0</b></div>
+        <p class="after" id="eyeAfter">Нажмите на значок, как это делает посетитель сайта.</p>
+      </div>
+      <div>
+        <h3>Что Директ считает конверсией</h3>
+        <p>На действующем сайте последние цифры телефона закрыты значком. Судя по коду страницы, нажатие на него и уходит в Метрику как достигнутая цель. Звонка в этот момент ещё нет, а позвонить в одно касание нельзя: номер остаётся обычным текстом.</p>
+        <p>Стратегии Директа учатся на этих нажатиях, а не на звонках и заказах.</p>
+      </div>
+    </div>
+    <ul class="more">
+      <li><b class="num">682 ₽</b><span>Комиссия с минимального наличного заказа Газели. Одно нажатие на значок в кампаниях «Газель» стоит от 522 до 1 104 ₽. Первый наличный заказ рекламу не окупает.</span></li>
+      <li><b class="num">25%</b><span>Доля поискового расхода на объявления, где цена ниже, чем на сайте. Например, «Газель от 900 р/ч» при 1 100 ₽ на странице.</span></li>
+      <li><b class="num">1,8 тыс. ₽</b><span>Столько за два года потрачено на запросы компаний: «безнал», «НДС», «юрлицо», «офисный». Безнал при этом даёт от 71 до 92% комиссии.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.total{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:3px solid var(--ink);margin-top:26px;padding:12px 0 12px}
+.total .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px}
+.total .row>span{font-size:15px;color:var(--muted)}
+.total .row b{font:900 clamp(40px,8vw,58px)/1 var(--display)}
+.total .row b small{font:500 15px/1 var(--body);color:var(--muted);margin-left:8px}
+.stack{display:flex;gap:2px;height:30px;margin-top:8px;background:var(--grid)}
+.stack i{display:grid;place-items:center;height:100%;font:800 18px/1 var(--display);color:#fff;overflow:hidden;transition:flex-grow .25s}
+.stack .base{background:var(--ink)}
+.stack .gain{background:var(--blue)}
+.stack .rest{background:transparent}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:3px}
+.steps{list-style:none;margin:0;padding:0}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.st>.n{font:900 52px/.85 var(--display);color:var(--blue)}
+.st.off>.n,.st.off .eff b{color:#AAB3C2}
+.st h3{font-size:clamp(28px,4.6vw,34px)}
+.st .why{color:var(--muted);margin-top:6px;max-width:60ch}
+.st .eff{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:12px}
+.st .eff b{font:900 34px/1 var(--display);color:var(--good)}
+.st .eff span{font-size:14px;color:var(--muted)}
+.st .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px;font-size:15px}
+.st .ctl label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.st .ctl input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+.st .ctl input[type=range]{width:min(100%,260px);accent-color:var(--blue)}
+.st details{margin-top:12px}
+.st summary{cursor:pointer;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.st details ol{margin:10px 0 0;padding-left:22px;display:grid;gap:6px;max-width:64ch}
+.st .ai,.st .metric{margin-top:10px;font-size:15px;max-width:64ch}
+.st .ai b,.st .metric b{font-weight:600}
+</style>
+<section class="sec" id="plan">
+  <div class="wrap">
+    <h2>План: шесть шагов по приоритету</h2>
+    <p class="lead">Порядок задан размером эффекта и скоростью. Включайте и выключайте шаги: сумма сверху пересчитывается. Эффект посчитан при обороте 2026 года.</p>
+    <div class="total" aria-live="polite">
+      <div class="row"><span>Собственнику в год. Сейчас 166 тыс. ₽</span><b class="num"><span id="sumOut">464</span> тыс. ₽<small id="sumX"></small></b></div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="scale num" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600 тыс. ₽</span></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.road{background:var(--ink);color:#fff}
+.road .lead{color:#C7D0DF}
+.phases{display:grid;gap:0;margin-top:28px;border-top:3px solid var(--yellow)}
+.ph{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2);display:grid;gap:10px;align-content:start}
+.ph h3{color:var(--yellow);font-size:34px}
+.ph ul{margin:0;padding-left:20px;display:grid;gap:6px;color:#E4E9F1;font-size:16px}
+.ph .goal{font-size:15px;border:1.5px solid rgba(255,255,255,.55);border-radius:8px;padding:8px 12px;justify-self:start}
+.ph .goal b{font-weight:600;color:var(--yellow)}
+@media (min-width:860px){.phases{grid-template-columns:repeat(3,1fr);column-gap:36px}.ph{border-bottom:0;grid-template-rows:auto 1fr auto}}
+</style>
+<section class="sec road" id="road">
+  <div class="wrap">
+    <h2>Первые 90 дней</h2>
+    <p class="lead">Первые две недели закрывают всё, что не требует денег и разработки.</p>
+    <div class="phases">
+      <div class="ph"><h3>Недели 1–2</h3><ul><li>Банковская выписка разобрана по клиентам, ушедшие обзвонены</li><li>Кампании «Грузчики» на паузе, цена клика ограничена</li><li>Цены в объявлениях совпадают с сайтом</li><li>Номер на сайте открыт и нажимается, заведён журнал заявок</li></ul><p class="goal"><b>Контроль.</b> Реклама не дороже 25% комиссии</p></div>
+      <div class="ph"><h3>Недели 3–6</h3><ul><li>Отдельные номера для рекламы, цель «звонок»</li><li>Оплаченные заказы передаются в Директ</li><li>Обновлена страница для компаний, запущена кампания на их запросы</li><li>Вопрос о налоговой схеме задан бухгалтеру</li></ul><p class="goal"><b>Контроль.</b> Источник известен у 90% заказов</p></div>
+      <div class="ph"><h3>Недели 7–12</h3><ul><li>Кампании пересмотрены по цене заказа, а не нажатия</li><li>Введена новая комиссия с наличных заказов</li><li>Приняты решения по налоговой схеме и по сайту про фуры</li></ul><p class="goal"><b>Контроль.</b> Безнал от 56 тыс. ₽ в месяц, собственнику от 35 тыс. ₽ в месяц против 14 сейчас</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sites-grid{display:grid;gap:26px;margin-top:26px}
+.site{border:3px solid var(--ink);border-radius:6px;padding:22px 20px;display:grid;gap:12px;align-content:start;text-decoration:none}
+.site .strip{height:12px;border-radius:2px}
+.site h3{font-size:36px}
+.site ul{margin:0;padding-left:20px;display:grid;gap:5px;color:var(--muted);font-size:16px}
+.site .go{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.was{margin-top:26px;color:var(--muted);max-width:70ch}
+.was b{color:var(--ink);font-weight:600}
+@media (min-width:760px){.sites-grid{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sec" id="sites">
+  <div class="wrap">
+    <h2>Шаг 4 уже собран: два новых сайта</h2>
+    <p class="lead">Это демонстрационные версии. Заявки из них никуда не уходят, цены взяты из действующего прайса. Сайты намеренно устроены по-разному: переезд заказывают с телефона по списку вещей, фуру выбирают по цене рейса и размерам кузова.</p>
+    <div class="sites-grid">
+      <a class="site" href="../gazel/">
+        <div class="strip" style="background:#FF6A1F"></div>
+        <h3>Газель мебель</h3>
+        <ul><li>Сайт устроен как кузов: посетитель складывает в него свои вещи</li><li>Машина и минимальный заказ подбираются сами по действующему прайсу</li><li>Номер виден целиком, звонок и мессенджер закреплены внизу экрана</li><li>Цены и условия для компаний с НДС 22% открываются вкладками</li></ul>
+        <span class="go">Открыть новый gazel-mebel.ru</span>
+      </a>
+      <a class="site" href="../fura/">
+        <div class="strip" style="background:#FFD500"></div>
+        <h3>Фура Москва</h3>
+        <ul><li>Первый экран сразу отвечает: что возим, почём километр и час, как позвонить</li><li>Таблица цен рейса до шести городов и расчёт своего маршрута</li><li>Две машины начерчены в одном масштабе, видно число паллет</li><li>Короткая заявка с предварительной ценой, звонок и мессенджер</li></ul>
+        <span class="go">Открыть новый fura-moscow.ru</span>
+      </a>
+    </div>
+    <p class="was"><b>Что было.</b> Последние цифры номера закрыты значком, номер не нажимается. Мессенджеров нет. На странице для компаний указан НДС 20%. Реклама фур ведёт на страницу без формы расчёта.</p>
+  </div>
+</section>
+
+<style>
+.data{background:var(--sheet)}
+.dl{margin:24px 0 0;display:grid;gap:0;border-top:3px solid var(--ink)}
+.dl div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.dl dt{font:800 26px/1.05 var(--display)}
+.dl dd{margin:0;color:var(--muted)}
+@media (max-width:560px){.dl div{grid-template-columns:1fr}}
+.foot{padding:26px 0 40px;font-size:14px;color:var(--muted)}
+</style>
+<section class="sec data" id="data">
+  <div class="wrap">
+    <h2>Данные и проверка</h2>
+    <dl class="dl">
+      <div><dt>Источники</dt><dd>Финансовая отчётность за 2012–2026 годы, за 2026 год есть январь–октябрь. Отчёты Яндекс Директа: 122 517 строк с 9 января 2025 по 29 декабря 2026 года. Оба сайта просмотрены на компьютере и телефоне вместе с кодом страниц.</dd></div>
+      <div><dt>Как считали</dt><dd>Таблицы разобраны нейросетью программно, без ручного переноса цифр. Все числа пересчитаны вторым способом, расхождений нет. Суммы строк рекламных отчётов совпадают с их итогами.</dd></div>
+      <div><dt>Чего нет в данных</dt><dd>Числа заказов и разбивки по клиентам. Названия цели, которую Директ считает конверсией. Прочих расходов: связи, хостинга, ведения рекламы.</dd></div>
+      <div><dt>Как читать эффект</dt><dd>Это оценки при обороте 2026 года, а не прогноз. «Остаётся собственнику» — 75% результата по формуле компании минус расход на Директ.</dd></div>
+    </dl>
+  </div>
+</section>
+<footer class="foot"><div class="wrap">Подробные расчёты, таблицы и оговорки собраны в отдельном документе «План увеличения прибыли: грузоперевозки».</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString('ru-RU', {minimumFractionDigits:d, maximumFractionDigits:d}).replace(/\u00A0/g, ' ');
+const INK = '#14213D', MUTED = '#55627A', GRID = '#E4E8EE', BLUE = '#257DE0', CASH = '#908A7D';
+const MONTHS = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+/* Комиссия и реклама по месяцам, ₽ */
+const ROWS = [
+ [2025,1,59189,2000,11723],[2025,2,42830,8570,16609],[2025,3,227725,2000,13317],[2025,4,91856,12390,20442],[2025,5,95195,12620,21221],[2025,6,159961,5500,21959],
+ [2025,7,27532,3550,18304],[2025,8,90386,8800,21325],[2025,9,156261,16810,24504],[2025,10,106334,17290,52660],[2025,11,120320,2600,25693],[2025,12,93898,9800,21665],
+ [2026,1,36892,9600,12089],[2026,2,126474,19120,30974],[2026,3,37544,5200,37367],[2026,4,26248,7160,26942],[2026,5,32395,22250,25737],[2026,6,22570,18730,25694],
+ [2026,7,38800,15600,29355],[2026,8,32767,25700,24817],[2026,9,12650,15990,19166],[2026,10,24170,16820,25807]
+].map(r => ({y:r[0], m:r[1], bn:r[2] / 1000, cash:r[3] / 1000, ads:r[4] / 1000}));
+const avg = (key, year) => { const s = ROWS.filter(r => r.y === year && r.m <= 10); return s.reduce((a, r) => a + r[key], 0) / s.length; };
+
+function drawMain(){
+  const el = $('mainChart'), W = Math.max(300, el.clientWidth), small = W < 620, H = small ? 300 : 360;
+  const m = {l:32, r:6, t:small ? 64 : 50, b:46}, pw = W - m.l - m.r, ph = H - m.t - m.b, max = 250;
+  const band = pw / ROWS.length, bw = Math.min(24, Math.max(7, band * .6));
+  const y = v => m.t + ph - v / max * ph, x = i => m.l + i * band + band / 2;
+  let g = '';
+  [0, 50, 100, 150, 200, 250].forEach(t => { g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${GRID}" stroke-width="1"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="${MUTED}">${t}</text>`; });
+  const firstOf = year => ROWS.findIndex(r => r.y === year);
+  [2025, 2026].forEach(year => {
+    const i0 = firstOf(year), n = ROWS.filter(r => r.y === year && r.m <= 10).length, a = avg('bn', year), ad = avg('ads', year);
+    const x1 = m.l + i0 * band + 2, x2 = m.l + (i0 + n) * band - 2;
+    g += `<line x1="${x1}" x2="${x2}" y1="${y(a)}" y2="${y(a)}" stroke="${MUTED}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    if (small){
+      g += `<text x="${x1 + 2}" y="14" font-size="12" font-weight="600" fill="${INK}">${year}, в среднем</text>`;
+      g += `<text x="${x1 + 2}" y="30" font-size="12" fill="${INK}">безнал ${fmt(a)}</text><text x="${x1 + 2}" y="46" font-size="12" fill="${INK}">реклама ${fmt(ad)}</text>`;
+    } else {
+      g += `<text x="${x1 + 2}" y="16" font-size="14" font-weight="600" fill="${INK}">${year}, в среднем за месяц</text>`;
+      g += `<text x="${x1 + 2}" y="34" font-size="14" fill="${INK}">безнал ${fmt(a)}, реклама ${fmt(ad)}</text>`;
+    }
+    if (i0 > 0) g += `<line x1="${m.l + i0 * band}" x2="${m.l + i0 * band}" y1="4" y2="${H - 6}" stroke="${GRID}" stroke-width="1.5"/>`;
+    g += `<text x="${x1 + 2}" y="${H - 6}" font-size="12" font-weight="600" fill="${INK}">${year}</text>`;
+  });
+  ROWS.forEach((r, i) => {
+    const xb = x(i) - bw / 2, yb = y(r.bn), hb = m.t + ph - yb, yc = y(r.bn + r.cash), hc = Math.max(0, yb - yc - 2);
+    g += `<rect x="${xb.toFixed(1)}" y="${yb.toFixed(1)}" width="${bw.toFixed(1)}" height="${hb.toFixed(1)}" fill="${BLUE}"/>`;
+    if (hc > 0) g += `<path d="M${xb.toFixed(1)} ${(yc + hc).toFixed(1)}V${(yc + 3).toFixed(1)}q0-3 3-3h${(bw - 6).toFixed(1)}q3 0 3 3V${(yc + hc).toFixed(1)}z" fill="${CASH}"/>`;
+    if (!small || r.m % 3 === 1) g += `<text x="${x(i)}" y="${m.t + ph + 15}" text-anchor="middle" font-size="11" fill="${MUTED}">${small ? MONTHS[r.m - 1] : r.m}</text>`;
+  });
+  g += `<polyline points="${ROWS.map((r, i) => x(i).toFixed(1) + ',' + y(r.ads).toFixed(1)).join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  ROWS.forEach((r, i) => { g += `<circle cx="${x(i).toFixed(1)}" cy="${y(r.ads).toFixed(1)}" r="${small ? 3 : 4}" fill="${INK}" stroke="#fff" stroke-width="2"/>`; });
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="${INK}" stroke-width="1.5"/>`;
+  ROWS.forEach((r, i) => { g += `<rect class="hit" data-i="${i}" tabindex="0" x="${(m.l + i * band).toFixed(1)}" y="${m.t}" width="${band.toFixed(1)}" height="${ph}" fill="transparent" aria-label="${MONTHS[r.m - 1]} ${r.y}"></rect>`; });
+  el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Комиссия компании и расход на рекламу по месяцам с января 2025 по октябрь 2026 года" font-family="'Golos Text',sans-serif">${g}</svg>`;
+  const tip = $('tip');
+  const show = e => { const t = e.target.closest('.hit'); if (!t) return; const r = ROWS[+t.dataset.i], box = el.getBoundingClientRect(), tb = t.getBoundingClientRect();
+    tip.innerHTML = `<b>${MONTHS[r.m - 1]} ${r.y}</b>Безнал: ${fmt(r.bn)} тыс. ₽<br>Наличные: ${fmt(r.cash)} тыс. ₽<br>Директ: ${fmt(r.ads)} тыс. ₽`;
+    tip.hidden = false; const cx = Math.min(Math.max(tb.left + tb.width / 2 - box.left + 12, 84), box.width - 60); tip.style.left = cx + 'px'; tip.style.top = (y(r.bn + r.cash) + 4) + 'px'; };
+  el.onpointermove = show; el.onfocusin = show; el.onpointerleave = () => tip.hidden = true; el.onfocusout = () => tip.hidden = true;
+}
+$('mainTable').innerHTML = '<thead><tr><th>Месяц</th><th>Безнал, тыс. ₽</th><th>Наличные, тыс. ₽</th><th>Директ, тыс. ₽</th></tr></thead><tbody>' + ROWS.map(r => `<tr><td>${MONTHS[r.m - 1]} ${r.y}</td><td>${fmt(r.bn, 1)}</td><td>${fmt(r.cash, 1)}</td><td>${fmt(r.ads, 1)}</td></tr>`).join('') + '</tbody>';
+
+/* Малые столбчатые графики: одна мера на график */
+const HALF = ['1-е пол. 2025','2-е пол. 2025','1-е пол. 2026','2-е пол. 2026'];
+function drawBars(id, vals, max, color, label){
+  const el = $(id), W = Math.max(260, el.clientWidth), H = 220, m = {l:6, r:6, t:26, b:30}, pw = W - m.l - m.r, ph = H - m.t - m.b, band = pw / vals.length, bw = Math.min(64, band * .5);
+  const y = v => m.t + ph - v / max * ph; let g = '';
+  vals.forEach((v, i) => { const xb = m.l + i * band + (band - bw) / 2, yb = y(v), last = i === vals.length - 1;
+    g += `<path d="M${xb} ${m.t + ph}V${yb + 4}q0-4 4-4h${bw - 8}q4 0 4 4V${m.t + ph}z" fill="${last ? color : '#B9C2CF'}"><title>${HALF[i]}: ${fmt(v)} ${label}</title></path>`;
+    g += `<text x="${xb + bw / 2}" y="${yb - 8}" text-anchor="middle" font-family="'Sofia Sans Extra Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="26" fill="${INK}">${fmt(v)}</text>`;
+    g += `<text x="${xb + bw / 2}" y="${H - 9}" text-anchor="middle" font-size="12" fill="${MUTED}">${HALF[i]}</text>`; });
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="${INK}" stroke-width="1.5"/>`;
+  el.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label} по полугодиям: ${vals.join(', ')}" font-family="'Golos Text',sans-serif">${g}</svg>`;
+}
+function drawAll(){ drawMain(); drawBars('cpcChart', [76, 105, 126, 171], 200, '#C92A2B', '₽ за клик'); drawBars('convChart', [140, 186, 202, 141], 240, INK, 'конверсий'); }
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawAll, 150); });
+
+/* Значок-глаз: что считается конверсией */
+let eyeCount = 0;
+$('eyeBtn').addEventListener('click', () => { eyeCount++; $('eyeNum').textContent = '8 (926) 424-39-09'; $('eyeCnt').textContent = eyeCount; $('eyeBtn').hidden = true;
+  $('eyeAfter').textContent = 'Цель засчитана, бюджет списан. Звонка ещё не было.'; });
+
+/* План: эффект для собственника, тыс. ₽ в год */
+const BASE = 138.153 * 12 / 10, GAP_YEAR = (1057.269 - 390.510) / 10 * 12, OWNER_SHARE = (1 - 0.08 / 0.3138) * 0.75, SCALE = 600;
+const PLAN = [
+ {n:1, title:'Вернуть безналичных клиентов', why:'Безнал давал 92% комиссии и упал на 63%. Возврат четверти потерянного даёт больше, чем любая настройка рекламы.', term:'Старт сразу, результат за 1–3 месяца', slider:true,
+  steps:['Выгрузить из банка поступления за 2024–2026 годы по плательщикам.','Составить список тех, кто платил в 2025 году и перестал. Собственник лично обзванивает первых двадцать.','Выяснить причину: цена после роста НДС, качество, конкурент, переход на наличные.','Собрать предложение для компаний: цена на квартал вперёд, оплата после заказа постоянным клиентам, электронные документы.','Клиент без заказа 45 дней: диспетчер получает напоминание позвонить.'],
+  ai:'группирует банковскую выписку по клиентам и месяцам и готовит список для обзвона.', metric:'Комиссия с безнала растёт с 39 до 56 тыс. ₽ в месяц за три месяца.'},
+ {n:2, title:'Перестать переплачивать в Директе', why:'Во втором полугодии 2026 года 141 конверсию купили за 137 тыс. ₽. Полтора года назад 140 конверсий стоили 98 тыс. ₽.', term:'1–2 недели', money:82.7,
+  steps:['Приостановить кампании «Грузчики»: 68 тыс. ₽ в год, конверсия стоит 1 461–1 717 ₽.','В остальных ограничить цену клика, чтобы конверсия стоила не дороже 700 ₽.','Исправить цены в объявлениях по сайту.','Правило бюджета: реклама за месяц не дороже 25% комиссии прошлого месяца.'],
+  ai:'раз в неделю сверяет отчёт Директа с журналом заявок и показывает кампании, где заказ стоит дороже комиссии.', metric:'Реклама забирает не больше 25% комиссии. Сейчас 47%.'},
+ {n:3, title:'Считать звонки и заказы, а не нажатия', why:'Без этого шаги 2 и 4 выполняются вслепую: неизвестно, какая кампания приводит заказы.', term:'2–3 недели', note:'Основа для шагов 2 и 4',
+  steps:['Сделать номер ссылкой для звонка. Целью считать звонок и отправку формы.','Отдельный номер для рекламы и отдельный для сайта про фуры.','Журнал заявок: дата, источник, частный клиент или компания, машина, сумма, комиссия.','Раз в неделю передавать оплаченные заказы в Директ.'],
+  ai:'расшифровывает записи звонков и заполняет в журнале тип заказа и причину отказа. Диспетчер только подтверждает.', metric:'Источник известен у 90% заказов.'},
+ {n:4, title:'Исправить сайты под заявку с телефона', why:'Номер закрыт значком и не нажимается, мессенджеров нет, на странице для компаний указан НДС 20%.', term:'2–4 недели', note:'+10…20% обращений, гипотеза',
+  steps:['Показать номер целиком, добавить кнопки звонка и мессенджеров внизу экрана.','Поставить расчёт заказа на главный экран.','Обновить страницу для компаний: НДС 22%, договор, документы.','Вести цены сайта и объявлений из одной таблицы.'],
+  metric:'Растёт доля визитов с обращением: звонок, мессенджер или форма.'},
+ {n:5, title:'Вернуть комиссию с наличных заказов к 15%', why:'Наличный оборот вырос в 2,2 раза, а доля компании в нём снизилась с 15,5 до 12,4%. Именно наличные заказы приводит реклама.', term:'1 месяц', money:35.4,
+  steps:['Вернуть 15% с наличного заказа, начав с новых заказов из рекламы.','Ввести минимальную комиссию с заказа.','Условия для давних водителей менять во вторую очередь.'],
+  metric:'Каждый процентный пункт даёт 15 тыс. ₽ комиссии в год.'},
+ {n:6, title:'Проверить с бухгалтером налоговую схему безнала', why:'С каждого безналичного рубля удерживается 8%, хотя около 70% этих денег транзитом уходит водителю. В 2025 году это 370 тыс. ₽.', term:'1–2 месяца', money:68.4, caveat:'Только после проверки бухгалтером',
+  steps:['Показать бухгалтеру расчёт: 8% со всего оборота против 8% с комиссии.','Спросить, можно ли оформлять безналичные заказы по агентскому договору, если части клиентов нужен счёт с НДС.'],
+  metric:'Экономия около 91 тыс. ₽ в год, из них собственнику 68.'}
+];
+const b2b = () => (+$('share').value / 100) * GAP_YEAR * OWNER_SHARE;
+const money = p => p.slider ? b2b() : (p.money || 0);
+$('steps').innerHTML = PLAN.map(p => `<li class="st" id="st${p.n}"><div class="n num">${p.n}</div><div>
+  <h3>${p.title}</h3><p class="why">${p.why}</p>
+  <div class="eff num">${p.slider || p.money ? `<b id="eff${p.n}"></b>` : `<b style="font-size:26px;color:var(--ink)">${p.note}</b>`}<span>${p.term}${p.caveat ? '. ' + p.caveat : ''}</span></div>
+  <div class="ctl">${p.slider || p.money ? `<label for="on${p.n}"><input type="checkbox" id="on${p.n}" checked>Учитывать в сумме</label>` : ''}${p.slider ? `<label for="share">Вернём <b id="shareOut" class="num">25%</b> потерянного<input type="range" id="share" min="25" max="50" step="5" value="25"></label>` : ''}</div>
+  <details><summary>Что сделать</summary><ol>${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>${p.ai ? `<p class="ai"><b>Что делает нейросеть:</b> ${p.ai}</p>` : ''}<p class="metric"><b>Как поймём, что работает.</b> ${p.metric}</p></details>
+ </div></li>`).join('');
+function recalc(){
+  $('shareOut').textContent = $('share').value + '%';
+  let total = BASE; const segs = [`<i class="base" style="flex:${BASE} 1 0" title="Сейчас"></i>`];
+  PLAN.forEach(p => { if (!(p.slider || p.money)) return; const on = $('on' + p.n).checked, v = money(p);
+    $('eff' + p.n).textContent = '+' + fmt(v) + ' тыс. ₽ в год'; $('st' + p.n).classList.toggle('off', !on);
+    if (on){ total += v; segs.push(`<i class="gain" style="flex:${v} 1 0" title="Шаг ${p.n}">${p.n}</i>`); } });
+  segs.push(`<i class="rest" style="flex:${Math.max(0, SCALE - total)} 1 0"></i>`);
+  $('stack').innerHTML = segs.join(''); $('sumOut').textContent = fmt(total);
+  $('sumX').textContent = total > BASE + 1 ? 'в ' + fmt(total / BASE, 1) + ' раза больше' : 'без изменений';
+}
+$('steps').addEventListener('input', recalc); $('steps').addEventListener('change', recalc);
+recalc(); drawAll();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

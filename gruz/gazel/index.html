@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт сайта Газель мебель</title>
+<meta name="claude:search" content="Концепт нового сайта грузоперевозок и переездов по Москве и области, устроенный как игра-укладка. Посетитель складывает диван, шкаф, холодильник и коробки в нарисованный кузов, а страница сама подбирает машину от каблучка до фуры и считает минимальный заказ. Мятная страница с вкладками: кузов, цены, условия для компаний и вопросы. Демо-версия, конфигуратор переезда.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/onest-latin-400-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/onest-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-329, U+331, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C}
+@font-face{font-family:'Onest';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/onest-latin-500-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Onest';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/onest-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-329, U+331, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C}
+@font-face{font-family:'Onest';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-600-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Onest';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/onest-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-329, U+331, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C}
+@font-face{font-family:'Onest';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/onest-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/onest-latin-700-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212}
+@font-face{font-family:'Onest';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/onest-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-329, U+331, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/unbounded-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/unbounded-latin-500-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/unbounded-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-181, U+186-18A, U+18E-194, U+196-1A1, U+1A4-1A5, U+1A9-1AA, U+1AC-1B9, U+1C0-1F5, U+1F8-220, U+226-233, U+237-23E, U+241-254, U+256-257, U+259, U+25B, U+25F-261, U+263-26A, U+26C, U+26F, U+271-272, U+275, U+278, U+27D-27E, U+283-284, U+288-28C, U+28E, U+292, U+294-295, U+298, U+29D, U+2A7, U+2B0-2B3, U+2B7-2B9, U+2BC, U+2BE-2C1, U+2C7-2C9, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323-326, U+328-329, U+32D-32E, U+330-331, U+1D7D, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2C63-2C66, U+2C6D-2C70, U+2C72-2C73, U+A726-A727, U+A78B-A78D, U+A798-A799, U+A7AA, U+A7AC-A7AE, U+A7B2-A7B7}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/unbounded-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/unbounded-latin-700-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/unbounded-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-181, U+186-18A, U+18E-194, U+196-1A1, U+1A4-1A5, U+1A9-1AA, U+1AC-1B9, U+1C0-1F5, U+1F8-220, U+226-233, U+237-23E, U+241-254, U+256-257, U+259, U+25B, U+25F-261, U+263-26A, U+26C, U+26F, U+271-272, U+275, U+278, U+27D-27E, U+283-284, U+288-28C, U+28E, U+292, U+294-295, U+298, U+29D, U+2A7, U+2B0-2B3, U+2B7-2B9, U+2BC, U+2BE-2C1, U+2C7-2C9, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323-326, U+328-329, U+32D-32E, U+330-331, U+1D7D, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2C63-2C66, U+2C6D-2C70, U+2C72-2C73, U+A726-A727, U+A78B-A78D, U+A798-A799, U+A7AA, U+A7AC-A7AE, U+A7B2-A7B7}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/unbounded-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/unbounded-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+20, U+A0, U+100-130, U+132-151, U+154-181, U+186-18A, U+18E-194, U+196-1A1, U+1A4-1A5, U+1A9-1AA, U+1AC-1B9, U+1C0-1F5, U+1F8-220, U+226-233, U+237-23E, U+241-254, U+256-257, U+259, U+25B, U+25F-261, U+263-26A, U+26C, U+26F, U+271-272, U+275, U+278, U+27D-27E, U+283-284, U+288-28C, U+28E, U+292, U+294-295, U+298, U+29D, U+2A7, U+2B0-2B3, U+2B7-2B9, U+2BC, U+2BE-2C1, U+2C7-2C9, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323-326, U+328-329, U+32D-32E, U+330-331, U+1D7D, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2C63-2C66, U+2C6D-2C70, U+2C72-2C73, U+A726-A727, U+A78B-A78D, U+A798-A799, U+A7AA, U+A7AC-A7AE, U+A7B2-A7B7}
+</style>
+<style>
+/* Идея: сайт — это кузов. Человек не знает кубометров, но знает свой диван, поэтому складывает вещи, а машина и цена подбираются сами. Страница работает как маленькое приложение с вкладками, а не как лендинг. */
+:root{--mint:#DCEAE3;--ink:#0E3B3A;--strap:#FF6A1F;--kraft:#C8965A;--ply:#EBD3A6;--wall:#F7FAF8;--white:#FFFFFF;--muted:#476462;--rule:rgba(14,59,58,.18);
+--display:'Unbounded','Arial Black','Segoe UI',sans-serif;--body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mint);color:var(--ink);font:400 16px/1.5 var(--body);padding-bottom:92px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--strap);outline-offset:2px}
+.press{border:3px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.press:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+@media (min-width:980px){body{padding-bottom:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--ink);color:var(--white);font-size:12.5px;line-height:1.35;padding:7px 0}
+.demo b{color:#FFC9A8;font-weight:600}
+.head .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding-top:12px;padding-bottom:12px}
+.logo{font:800 17px/1 var(--display);text-decoration:none;white-space:nowrap}
+.tel{font:700 15px/1 var(--display);text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:6px;order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;text-align:center;padding:9px 14px;border:2.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:14.5px;background:transparent;white-space:nowrap}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--white)}
+@media (min-width:760px){.tabs{order:0;width:auto}.tabs a{flex:none}}
+</style>
+<div class="demo"><div class="wrap"><b>Концепт редизайна gazel-mebel.ru для тестового задания.</b> Это не сайт компании: заявки никуда не отправляются.</div></div>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#kuzov">Газель мебель</a>
+    <nav class="tabs" aria-label="Разделы"><a href="#kuzov" data-view="kuzov">Кузов</a><a href="#ceny" data-view="ceny">Цены</a><a href="#kompaniyam" data-view="kompaniyam">Компаниям</a><a href="#voprosy" data-view="voprosy">Вопросы</a></nav>
+    <a class="tel num" href="tel:+79264243909">8 (926) 424-39-09</a>
+  </div>
+</header>
+
+<style>
+.tool{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-top:6px}
+.bench{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
+.intro h1{font-size:clamp(24px,5.4vw,40px)}
+.intro p{margin-top:6px;color:var(--muted);max-width:56ch}
+.presets{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
+.presets::-webkit-scrollbar{display:none}
+.presets button{flex:none;padding:8px 14px;border:2.5px solid var(--ink);border-radius:999px;background:transparent;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.presets button[aria-pressed="true"]{background:var(--strap);border-color:var(--ink);color:var(--ink)}
+.stage{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:12px 12px 10px}
+.stage-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.stage-top h2{font-size:clamp(17px,3.8vw,24px)}
+.stage-top span{font-size:14px;color:var(--muted)}
+.stage svg{display:block;width:100%;height:auto;max-height:300px;margin-top:6px}
+.meter{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13.5px}
+.meter i{flex:1;height:12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--wall);overflow:hidden;display:block}
+.meter i b{display:block;height:100%;background:var(--strap);width:0;transition:width .25s}
+.meter span{white-space:nowrap;font-weight:600}
+.pal-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin:2px 2px 0}
+.pal-h h2{font-size:18px}
+.pal-h span{font-size:13.5px;color:var(--muted)}
+.palette{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 6px 10px 2px;margin:0 -16px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.palette::-webkit-scrollbar{display:none}
+.palette button{flex:none;scroll-snap-align:start;width:104px;padding:8px 6px 8px;display:grid;gap:4px;justify-items:center;font-size:13px;font-weight:600;line-height:1.2;text-align:center;position:relative}
+.palette svg{width:72px;height:50px;display:block}
+.palette .q{position:absolute;top:-8px;right:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--strap);border:2.5px solid var(--ink);font:700 12px/21px var(--display);text-align:center;padding:0 4px}
+@media (min-width:980px){
+  .tool{grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+  .palette{flex-wrap:wrap;overflow:visible;margin:0;padding:8px 6px 10px 2px}
+  .palette button{width:112px}
+}
+.slip{background:var(--ply);border:3px solid var(--ink);border-radius:22px;padding:18px 16px;display:grid;gap:12px;align-content:start}
+.slip h2{font-size:20px}
+.slip ul{list-style:none;margin:0;padding:0}
+.slip li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1.5px dashed rgba(14,59,58,.45);font-size:15px}
+.slip li span{color:var(--muted);font-size:13px;white-space:nowrap}
+.slip .pm{display:flex;align-items:center;gap:6px}
+.slip .pm button{width:32px;height:32px;border:2.5px solid var(--ink);border-radius:10px;background:var(--white);font:700 17px/1 var(--body);cursor:pointer}
+.slip .pm b{min-width:20px;text-align:center}
+.slip .empty{font-size:15px;color:var(--muted);padding:6px 0}
+.slip .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.slip .row b{white-space:nowrap}
+.slip .total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:3px solid var(--ink);padding-top:10px}
+.slip .total b{font:800 clamp(26px,6vw,34px)/1 var(--display)}
+.slip .note{font-size:13.5px;color:var(--muted)}
+.slip .warn{font-size:14px;background:var(--white);border:2.5px solid var(--ink);border-radius:12px;padding:8px 10px}
+.call{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 16px;background:var(--strap);text-decoration:none;font:800 17px/1 var(--display)}
+.send{display:grid;gap:8px}
+.send label{font-size:13.5px;font-weight:600}
+.send input{min-height:50px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;font:500 17px var(--body);color:var(--ink);background:var(--white);width:100%}
+.send button{min-height:50px;font-weight:700;font-size:15.5px}
+.ok{font-size:14px;background:var(--white);border:2.5px solid var(--ink);border-radius:12px;padding:8px 10px}
+</style>
+<main class="wrap">
+<section class="view" id="view-kuzov">
+  <div class="tool">
+    <div class="bench">
+      <div class="intro">
+        <h1>Сложите вещи в кузов</h1>
+        <p>Машина и цена подберутся сами. Можно начать с готового набора и поправить его.</p>
+        <div class="presets" id="presets" role="group" aria-label="Готовые наборы"></div>
+      </div>
+      <div class="stage" aria-live="polite">
+        <div class="stage-top"><h2 id="carName">Газель</h2><span id="carSpec" class="num"></span></div>
+        <div id="stageDraw" aria-hidden="true"></div>
+        <div class="meter num"><i><b id="meterBar"></b></i><span id="meterText"></span></div>
+      </div>
+      <div class="pal-h"><h2>Добавить вещь</h2><span>Схема условная: показывает заполнение</span></div>
+      <div class="palette" id="palette"></div>
+    </div>
+    <aside class="slip" aria-label="Список вещей и расчёт">
+      <h2>В кузове</h2>
+      <ul id="slipList"></ul>
+      <p class="warn" id="heavy" hidden></p>
+      <div class="row"><span id="menLab">Грузчики, 700 ₽ в час</span><div class="pm" role="group" aria-labelledby="menLab"><button type="button" id="menMinus" aria-label="Меньше грузчиков">−</button><b id="menOut" class="num">2</b><button type="button" id="menPlus" aria-label="Больше грузчиков">+</button></div></div>
+      <div id="calcRows" class="num" style="display:grid;gap:6px"></div>
+      <div class="total"><span>Итого от</span><b id="sum" class="num">0 ₽</b></div>
+      <p class="note">Это минимальный заказ. Точную цену называет диспетчер: она зависит от этажа, лифта и адресов.</p>
+      <a class="call press num" href="tel:+79264243909">8 (926) 424-39-09</a>
+      <form class="send" id="sendForm" novalidate>
+        <label for="phone">Или оставьте номер, диспетчер перезвонит со списком</label>
+        <input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00">
+        <button class="press" type="submit">Отправить список диспетчеру</button>
+        <button class="press" type="button" id="chatBtn">Написать в мессенджер</button>
+        <div class="ok" id="sendOk" hidden></div>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<style>
+.page{padding:10px 0 30px;max-width:920px}
+.page h1{font-size:clamp(26px,5.6vw,44px)}
+.page>p{margin-top:8px;color:var(--muted);max-width:60ch}
+.sheet{margin-top:18px;background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:6px 14px 10px;overflow-x:auto}
+.sheet table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.sheet th,.sheet td{padding:11px 10px 11px 0;text-align:right;border-bottom:1.5px solid var(--rule);white-space:nowrap}
+.sheet tr:last-child td{border-bottom:0}
+.sheet th{font-size:12.5px;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom}
+.sheet th:first-child,.sheet td:first-child{text-align:left;white-space:normal;min-width:190px}
+.sheet td:first-child b{display:block;font-weight:700}
+.sheet td:first-child span{font-size:13px;color:var(--muted)}
+.sheet td.r{font:700 15px/1 var(--display)}
+@media (max-width:719px){
+  .sheet{overflow:visible;padding:2px 14px}
+  .sheet table{min-width:0;display:block}
+  .sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sheet tbody{display:block}
+  .sheet tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--rule)}
+  .sheet tr:last-child{border-bottom:0}
+  .sheet td,.sheet td:first-child{display:block;border:0;padding:0;text-align:left;white-space:normal;min-width:0}
+  .sheet td.r{text-align:right;white-space:nowrap}
+  .sheet td[data-l]{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+  .sheet td[data-l]::before{content:attr(data-l);color:var(--muted);text-align:left}
+  .sheet td[data-l]{text-align:right}
+}
+.extras{margin-top:18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.extras div{background:var(--ply);border:3px solid var(--ink);border-radius:18px;padding:14px}
+.extras b{display:block;font:800 18px/1.15 var(--display)}
+.extras span{display:block;font-size:14px;margin-top:4px}
+.extras i{font-style:normal;font-weight:700;display:block;margin-top:6px}
+</style>
+<section class="view page" id="view-ceny" hidden>
+  <h1>Цены</h1>
+  <p>Минимальный заказ записан как «4+1»: четыре часа работы и один час на подачу машины. Машина приезжает в течение часа в Москве и за два часа в Подмосковье.</p>
+  <div class="sheet"><table class="num" id="priceTable"></table></div>
+  <div class="extras num">
+    <div><b>Грузчики</b><span>Минимальный заказ 4 часа</span><i>от 700 ₽ в час</i></div>
+    <div><b>Сборка и разборка мебели</b><span>Оплачивается отдельно от погрузки</span><i>от 700 ₽ в час</i></div>
+    <div><b>Такелажники</b><span>Для вещей тяжелее 80 кг</span><i>от 1 200 ₽ в час</i></div>
+    <div><b>Бережный переезд</b><span>Что входит, расскажет диспетчер</span><i>от 2 000 ₽ в час</i></div>
+  </div>
+  <p style="margin-top:16px">Фура по России считается по километрам: <a href="../fura/">цены рейсов фурой</a>.</p>
+</section>
+
+<style>
+.biz{display:grid;gap:18px;margin-top:18px}
+.terms{list-style:none;margin:0;padding:6px 16px;background:var(--white);border:3px solid var(--ink);border-radius:22px}
+.terms li{padding:12px 0;border-bottom:1.5px solid var(--rule)}
+.terms li:last-child{border-bottom:0}
+.terms b{display:block;font:800 17px/1.2 var(--display)}
+.terms span{display:block;margin-top:3px;color:var(--muted);font-size:15px}
+.req{background:var(--ply);border:3px solid var(--ink);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
+.req h2{font-size:19px}
+.req label{font-size:13.5px;font-weight:600;display:grid;gap:5px}
+.req input,.req textarea{min-height:48px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;font:500 16px var(--body);color:var(--ink);background:var(--white);width:100%}
+.req textarea{min-height:84px;resize:vertical}
+.req button{min-height:50px;font-weight:700;font-size:15.5px;background:var(--strap)}
+@media (min-width:860px){.biz{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
+</style>
+<section class="view page" id="view-kompaniyam" hidden>
+  <h1>Компаниям: по счёту с НДС 22%</h1>
+  <p>Работаем по договору и безналичному расчёту. Закрывающие документы приходят после каждого заказа.</p>
+  <div class="biz">
+    <ul class="terms">
+      <li><b>Договор и счёт</b><span>Пришлите реквизиты, в ответ отправим договор и счёт.</span></li>
+      <li><b>Оплата</b><span>Новые клиенты вносят предоплату 100%. Постоянные могут платить после выполнения заказа.</span></li>
+      <li><b>Документы</b><span>Счёт, счёт-фактура и акт. Отправляем по ЭДО или почтой.</span></li>
+      <li><b>Перевозки по графику</b><span>Нужна машина несколько раз в неделю? Обсудим постоянного водителя и условия.</span></li>
+    </ul>
+    <form class="req" id="bizForm" novalidate>
+      <h2>Запросить договор и счёт</h2>
+      <label for="bizCompany">Компания или ИНН<input type="text" id="bizCompany" autocomplete="organization"></label>
+      <label for="bizMail">Почта для документов<input type="email" id="bizMail" autocomplete="email" inputmode="email"></label>
+      <label for="bizTask">Что и как часто возим<textarea id="bizTask"></textarea></label>
+      <button class="press" type="submit">Отправить запрос</button>
+      <div class="ok" id="bizOk" hidden></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.qa{margin-top:18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.qa div{background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.qa b{display:block;font:800 16.5px/1.25 var(--display)}
+.qa span{display:block;margin-top:6px;color:var(--muted);font-size:15px}
+</style>
+<section class="view page" id="view-voprosy" hidden>
+  <h1>Вопросы</h1>
+  <div class="qa">
+    <div><b>Что значит «4+1»?</b><span>Это минимальный заказ: четыре часа работы и один час на подачу машины. Если управились быстрее, оплачивается этот минимум. Для ЗИЛа минимум 6+1 или 7+1, для КамАЗа и фуры 7+1.</span></div>
+    <div><b>Как быстро приедет машина?</b><span>В Москве в течение часа, в Подмосковье до двух часов. Заказы принимаем каждый день с 9:00 до 22:00.</span></div>
+    <div><b>Можно ли заехать в центр?</b><span>Газель заезжает внутрь ТТК за доплату 550 ₽, каблучок и Портер без доплаты. Для машин крупнее въезд согласует диспетчер.</span></div>
+    <div><b>Сборка мебели входит в цену?</b><span>Нет, это отдельная работа: от 700 ₽ в час.</span></div>
+    <div><b>Сколько нужно грузчиков?</b><span>Зависит от этажа, лифта и веса мебели. Диспетчер подскажет по телефону. Для вещей тяжелее 80 кг нужны такелажники.</span></div>
+    <div><b>Как оплатить?</b><span>Частные клиенты платят наличными или картой. Компании платят по счёту с НДС 22%.</span></div>
+  </div>
+</section>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--white);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock div{min-width:0}
+.dock small{display:block;font-size:12.5px;color:#BFD9D2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock b{display:block;font:800 clamp(15px,4.6vw,19px)/1.15 var(--display);white-space:nowrap}
+.dock button{width:52px;height:52px;display:grid;place-content:center;border-radius:14px;background:transparent;border:3px solid var(--white);color:var(--white);cursor:pointer}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 16px;border-radius:14px;background:var(--strap);color:var(--ink);text-decoration:none;font:800 15px/1 var(--display);border:3px solid var(--white)}
+@media (min-width:980px){.dock{display:none}}
+</style>
+<input type="hidden" id="cargo" value="">
+<div class="dock" aria-live="polite">
+  <div><small id="dockCar">Газель</small><b class="num" id="dockSum">от 0 ₽</b></div>
+  <button type="button" id="chatDock" aria-label="Написать диспетчеру в мессенджер"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
+  <a href="tel:+79264243909">Позвонить</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
+const ru = (x, d = 1) => x.toFixed(d).replace('.', ',').replace(/,0$/, '');
+const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return (m > 10 && m < 20) ? c : k === 1 ? a : (k >= 2 && k <= 4) ? b : c; };
+const INK = '#0E3B3A', KRAFT = '#C8965A', WOOD = '#B9824A', SOFT = '#8CCBB9', WHITE = '#FFFFFF', STRAP = '#FF6A1F', GLASS = '#BFE3F2', PLY = '#EBD3A6';
+
+/* Машины: цены и минимальный заказ из действующего прайса. L, H, D — внутренние размеры кузова для схемы, м */
+const FLEET = [
+ {id:'kabluk', name:'Каблучок', cap:'до 0,5 т', vol:4, rate:800, km:22, ttk:0, near:[4,1], far:[2,0], L:1.8, H:1.2, D:1.2, cab:0},
+ {id:'porter', name:'Портер или Соболь', cap:'до 1 т', vol:9, rate:900, km:25, ttk:0, near:[4,1], far:[2,0], L:2.8, H:1.7, D:1.6, cab:1},
+ {id:'gazel', name:'Газель стандартная', cap:'до 1,5 т', vol:12, rate:1100, km:30, ttk:550, near:[4,1], far:[2,0], L:3.0, H:1.5, D:2.0, cab:1},
+ {id:'gazel16', name:'Газель увеличенная', cap:'до 1,5 т', vol:16, rate:1200, km:30, ttk:550, near:[4,1], far:[2,0], L:3.5, H:2.0, D:1.9, cab:1},
+ {id:'zil3', name:'ЗИЛ 3,5 тонны', cap:'до 3,5 т', vol:20, rate:1300, km:40, ttk:null, near:[6,1], far:[5,1], L:4.2, H:2.2, D:2.2, cab:2},
+ {id:'zil5', name:'ЗИЛ 5 тонн', cap:'до 5 т', vol:40, rate:1500, km:45, ttk:null, near:[7,1], far:[6,1], L:6.1, H:2.4, D:2.45, cab:2},
+ {id:'kamaz', name:'КамАЗ 10 тонн', cap:'до 10 т', vol:50, rate:1800, km:50, ttk:null, near:[7,1], far:[7,1], L:7.2, H:2.5, D:2.45, cab:2},
+ {id:'fura', name:'Фура 20 тонн', cap:'до 20 т', vol:96, rate:2300, km:75, ttk:null, near:[7,1], far:[7,1], L:13.6, H:2.7, D:2.45, cab:2}
+];
+const PRICE_ONLY = [
+ {name:'Газель удлинённая', cap:'до 2 т', vol:16, rate:1200, km:35, ttk:550, near:[4,1], far:[2,0], after:'gazel16'},
+ {name:'Газель Фермер, 5 мест', cap:'до 1,5 т', vol:12, rate:1200, km:30, ttk:550, near:[4,1], far:[2,0], after:'gazel16'},
+ {name:'Газель бортовая', cap:'до 1,5 т', vol:16, rate:1200, km:30, ttk:550, near:[4,1], far:[2,0], after:'gazel16'}
+];
+const SPECIAL = [['Гидроборт','5–10 т',1200,9600,30],['Манипулятор','',2300,18400,60],['Рефрижератор','до 5 т, до 30 м³',1200,9600,30]];
+const MAN_RATE = 700, MAN_MIN = 4, RESERVE = 0.8;
+
+/* Вещи: w и h — вид сбоку в метрах, vol — объём в м³ (приблизительно), up — высота, ниже которой вещь нельзя положить */
+const R = (x, y, w, h, f, r = 0, sw = 2) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const Ln = (x1, y1, x2, y2, sw = 2, c = INK) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`;
+const Ci = (x, y, r, f, sw = 2) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(.5, r).toFixed(1)}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+const ITEMS = [
+ {id:'sofa', name:'Диван', w:2.0, h:.9, vol:1.6, draw:(x,y,w,h,s) => R(x, y, w, h*.6, SOFT, 4, s) + R(x, y+h*.42, w, h*.5, SOFT, 4, s) + R(x, y+h*.22, w*.12, h*.7, SOFT, 4, s) + R(x+w*.88, y+h*.22, w*.12, h*.7, SOFT, 4, s)},
+ {id:'wardrobe', name:'Шкаф', w:1.0, h:2.0, vol:1.2, draw:(x,y,w,h,s) => R(x, y, w, h, WOOD, 2, s) + Ln(x+w/2, y+h*.04, x+w/2, y+h*.96, s) + Ci(x+w*.42, y+h*.5, Math.min(w,h)*.035, INK, 0) + Ci(x+w*.58, y+h*.5, Math.min(w,h)*.035, INK, 0)},
+ {id:'bed', name:'Кровать с матрасом', w:2.0, h:.8, vol:1.5, draw:(x,y,w,h,s) => R(x, y, w*.07, h, WOOD, 2, s) + R(x+w*.07, y+h*.3, w*.93, h*.42, WHITE, 4, s) + R(x+w*.07, y+h*.72, w*.93, h*.28, WOOD, 2, s) + R(x+w*.1, y+h*.14, w*.22, h*.18, WHITE, 4, s)},
+ {id:'fridge', name:'Холодильник', w:.7, h:1.9, vol:.9, up:1.9, draw:(x,y,w,h,s) => R(x, y, w, h, WHITE, 4, s) + Ln(x, y+h*.34, x+w, y+h*.34, s) + Ln(x+w*.82, y+h*.12, x+w*.82, y+h*.26, s) + Ln(x+w*.82, y+h*.44, x+w*.82, y+h*.62, s)},
+ {id:'washer', name:'Стиральная машина', w:.6, h:.85, vol:.35, draw:(x,y,w,h,s) => R(x, y, w, h, WHITE, 3, s) + Ln(x, y+h*.2, x+w, y+h*.2, s) + Ci(x+w/2, y+h*.6, Math.min(w, h)*.27, GLASS, s)},
+ {id:'table', name:'Стол', w:1.2, h:.75, vol:.8, draw:(x,y,w,h,s) => R(x, y, w, h*.16, WOOD, 2, s) + R(x+w*.08, y+h*.16, w*.07, h*.84, WOOD, 1, s) + R(x+w*.85, y+h*.16, w*.07, h*.84, WOOD, 1, s)},
+ {id:'armchair', name:'Кресло', w:.9, h:.9, vol:.7, draw:(x,y,w,h,s) => R(x+w*.1, y, w*.8, h*.62, STRAP, 4, s) + R(x, y+h*.45, w, h*.45, STRAP, 4, s) + R(x, y+h*.28, w*.2, h*.66, STRAP, 4, s) + R(x+w*.8, y+h*.28, w*.2, h*.66, STRAP, 4, s)},
+ {id:'chest', name:'Комод', w:.9, h:.9, vol:.45, draw:(x,y,w,h,s) => R(x, y, w, h, WOOD, 2, s) + Ln(x, y+h/3, x+w, y+h/3, s) + Ln(x, y+h*2/3, x+w, y+h*2/3, s) + Ci(x+w/2, y+h/6, Math.min(w,h)*.04, INK, 0) + Ci(x+w/2, y+h/2, Math.min(w,h)*.04, INK, 0) + Ci(x+w/2, y+h*5/6, Math.min(w,h)*.04, INK, 0)},
+ {id:'tv', name:'Телевизор', w:1.2, h:.75, vol:.15, draw:(x,y,w,h,s) => R(x, y, w, h*.8, INK, 3, s) + R(x+w*.06, y+h*.07, w*.88, h*.66, GLASS, 1, 0) + Ln(x+w/2, y+h*.8, x+w/2, y+h*.94, s) + Ln(x+w*.3, y+h*.96, x+w*.7, y+h*.96, s + 1)},
+ {id:'box', name:'Коробки, 5 штук', one:'Коробка', step:5, w:.5, h:.4, vol:.1, draw:(x,y,w,h,s) => R(x, y, w, h, KRAFT, 1, s) + `<rect x="${(x+w*.42).toFixed(1)}" y="${y.toFixed(1)}" width="${(w*.16).toFixed(1)}" height="${h.toFixed(1)}" fill="rgba(255,255,255,.45)"/>`},
+ {id:'bike', name:'Велосипед', w:1.7, h:1.0, vol:.6, draw:(x,y,w,h,s) => { const r = Math.min(h*.33, w*.2), y0 = y+h-r-s/2, x1 = x+r+s/2, x2 = x+w-r-s/2; return Ci(x1, y0, r, 'none', s) + Ci(x2, y0, r, 'none', s) + `<path d="M${x1.toFixed(1)} ${y0.toFixed(1)}L${(x1+(x2-x1)*.42).toFixed(1)} ${(y+h*.28).toFixed(1)}H${(x1+(x2-x1)*.8).toFixed(1)}L${x2.toFixed(1)} ${y0.toFixed(1)}M${(x1+(x2-x1)*.42).toFixed(1)} ${(y+h*.28).toFixed(1)}L${(x1+(x2-x1)*.55).toFixed(1)} ${y0.toFixed(1)}H${x1.toFixed(1)}M${(x1+(x2-x1)*.36).toFixed(1)} ${(y+h*.2).toFixed(1)}h${(w*.12).toFixed(1)}M${(x1+(x2-x1)*.8).toFixed(1)} ${(y+h*.28).toFixed(1)}l${(-w*.03).toFixed(1)} ${(-h*.16).toFixed(1)}h${(w*.08).toFixed(1)}" fill="none" stroke="${STRAP}" stroke-width="${s + .5}" stroke-linecap="round" stroke-linejoin="round"/>`; }},
+ {id:'piano', name:'Пианино', w:1.5, h:1.25, vol:1.2, up:1.25, heavy:true, draw:(x,y,w,h,s) => R(x, y, w, h, INK, 3, s) + R(x+w*.04, y+h*.44, w*.92, h*.13, WHITE, 1, s) + Ln(x+w*.3, y+h*.44, x+w*.3, y+h*.57, 1) + Ln(x+w*.5, y+h*.44, x+w*.5, y+h*.57, 1) + Ln(x+w*.7, y+h*.44, x+w*.7, y+h*.57, 1)}
+];
+const item = id => ITEMS.find(i => i.id === id);
+const PRESETS = [
+ {id:'few', name:'Пара вещей', set:{sofa:1, box:5}},
+ {id:'room', name:'Комната', set:{sofa:1, wardrobe:1, table:1, chest:1, tv:1, box:10}},
+ {id:'flat1', name:'Однокомнатная', set:{sofa:1, wardrobe:1, bed:1, fridge:1, washer:1, table:1, chest:1, armchair:1, tv:1, box:15}},
+ {id:'flat2', name:'Двухкомнатная', set:{sofa:1, wardrobe:2, bed:2, fridge:1, washer:1, table:1, chest:1, armchair:1, tv:1, box:20}},
+ {id:'flat3', name:'Трёхкомнатная', set:{sofa:2, wardrobe:3, bed:3, fridge:1, washer:1, table:3, chest:3, armchair:2, tv:2, bike:1, box:45}},
+ {id:'none', name:'Пустой кузов', set:{}}
+];
+
+/* Состояние */
+let state = {items:{...PRESETS[2].set}, men:2, preset:'flat1'};
+const totalVol = () => Object.entries(state.items).reduce((a, [id, n]) => a + item(id).vol * n, 0);
+function pickCar(){
+  const vol = totalVol(), ids = Object.keys(state.items).filter(id => state.items[id] > 0);
+  const up = Math.max(0, ...ids.map(id => item(id).up || 0)), len = Math.max(0, ...ids.map(id => Math.min(item(id).w, item(id).up ? item(id).w : Math.max(item(id).w, item(id).h))));
+  return FLEET.find(v => v.vol * RESERVE >= vol - 1e-9 && v.H >= up && v.L >= Math.min(len, 2.0)) || null;
+}
+
+/* Укладка для схемы: ряды снизу вверх, высокие вещи на полу. Размер вещи на схеме = её доля объёма кузова */
+function layout(v){
+  const list = [];
+  Object.entries(state.items).forEach(([id, n]) => { const it = item(id), area = it.vol / (v.vol / (v.L * v.H)), a = it.w / it.h, h = Math.sqrt(area / a), w = a * h; for (let i = 0; i < n; i++) list.push({it, w, h}); });
+  list.sort((p, q) => q.h - p.h || q.w - p.w);
+  let last = [];
+  for (let k = 1, t = 0; t < 14; t++, k *= .94){
+    const out = []; let x = 0, y = 0, rowH = 0, ok = true; const gap = .04;
+    for (const p of list){ const w = p.w * k, h = p.h * k;
+      if (x + w > v.L - .06 + 1e-6){ y += rowH + gap; x = 0; rowH = 0; }
+      if (y + h > v.H - .05 + 1e-6 || w > v.L - .06){ ok = false; break; }
+      out.push({it:p.it, x, y, w, h}); x += w + gap; rowH = Math.max(rowH, h); }
+    if (ok) return out; last = out;
+  }
+  return last;
+}
+const CABS = [
+ {len:2.2, pts:[[0,.28],[0,.78],[.9,.98],[1.3,1.5],[2.2,1.5],[2.2,.28]], win:[[1.0,1.02],[1.36,1.42],[2.02,1.42],[2.02,1.02]], ch:.34, wr:.3, fw:.55},
+ {len:1.9, pts:[[0,.32],[0,1.18],[.5,1.3],[.9,2.1],[1.9,2.1],[1.9,.32]], win:[[.66,1.36],[.98,2.0],[1.72,2.0],[1.72,1.36]], ch:.8, wr:.36, fw:.62},
+ {len:2.2, pts:[[0,.48],[0,1.55],[.28,2.7],[2.2,2.7],[2.2,.48]], win:[[.22,1.62],[.42,2.5],[1.45,2.5],[1.45,1.62]], ch:1.05, wr:.5, fw:1.0}
+];
+function stageSVG(v, placed){
+  const c = CABS[v.cab], s = 100, pad = 10, gapC = .1, bx = c.len + gapC, door = .5;
+  const top = Math.max(c.ch + v.H, c.pts.reduce((m, p) => Math.max(m, p[1]), 0)) + .2, gy = top * s + pad;
+  const W = (bx + v.L + door) * s + pad * 2, H = gy + 36;
+  const X = m => pad + m * s, Y = m => gy - m * s, sw = Math.max(3, W / 230);
+  let g = '';
+  g += R(X(bx), Y(c.ch + v.H), v.L * s, v.H * s, '#F7FAF8', 0, 0);
+  for (let m = .5; m < v.L - .1; m += .5) g += Ln(X(bx + m), Y(c.ch + v.H) + 6, X(bx + m), Y(c.ch) - 6, 2, '#E3ECE8');
+  placed.forEach(p => { g += p.it.draw(X(bx + .03 + p.x), Y(c.ch + p.y + p.h), p.w * s, p.h * s, Math.max(2, sw * .7)); });
+  g += `<rect x="${X(bx - gapC)}" y="${Y(c.ch)}" width="${(v.L + gapC) * s}" height="${.14 * s}" fill="${PLY}" stroke="${INK}" stroke-width="${sw}"/>`;
+  g += `<path d="M${X(bx)} ${Y(c.ch)}V${Y(c.ch + v.H)}H${X(bx + v.L)}" fill="none" stroke="${INK}" stroke-width="${sw * 1.4}" stroke-linejoin="round"/>`;
+  g += `<path d="M${X(bx + v.L)} ${Y(c.ch + v.H)}l${door * s * .8} ${-door * s * .35}M${X(bx + v.L)} ${Y(c.ch)}l${door * s * .8} ${door * s * .3}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  g += `<polygon points="${c.pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="${WHITE}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/><polygon points="${c.win.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" fill="${GLASS}" stroke="${INK}" stroke-width="${sw * .8}" stroke-linejoin="round"/>`;
+  const wheels = [c.fw, bx + v.L - Math.min(1.0, v.L * .3)]; if (v.L > 6) wheels.push(bx + v.L - 2.3); if (v.L > 10) wheels.push(bx + v.L - 3.6, c.len + .9);
+  wheels.forEach(wx => { g += Ci(X(wx), Y(c.wr), c.wr * s, INK, 0) + Ci(X(wx), Y(c.wr), c.wr * s * .4, '#DCEAE3', 0); });
+  g += Ln(0, gy, W, gy, sw);
+  const fs = Math.max(20, W / 34);
+  g += `<path d="M${X(bx)} ${gy + 12}v12M${X(bx + v.L)} ${gy + 12}v12M${X(bx)} ${gy + 18}H${X(bx + v.L)}" stroke="${INK}" stroke-width="${sw * .6}" fill="none"/><text x="${X(bx + v.L / 2)}" y="${gy + 18 + fs * .36}" text-anchor="middle" font-family="'Onest',sans-serif" font-weight="600" font-size="${fs}" fill="${INK}" stroke="#fff" stroke-width="${fs * .4}" paint-order="stroke">кузов ${ru(v.L)} м</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMax meet">${g}</svg>`;
+}
+const iconSVG = it => { const bw = 72, bh = 50, k = Math.min((bw - 8) / it.w, (bh - 8) / it.h), w = it.w * k, h = it.h * k; return `<svg viewBox="0 0 ${bw} ${bh}" aria-hidden="true">${it.draw((bw - w) / 2, bh - 4 - h, w, h, 2)}</svg>`; };
+
+function render(){
+  const vol = totalVol(), v = pickCar(), car = v || FLEET[FLEET.length - 1], count = Object.values(state.items).reduce((a, n) => a + n, 0);
+  $('carName').textContent = v ? car.name : 'Нужны две машины';
+  $('carSpec').textContent = `${car.cap}, ${car.vol} м³`;
+  $('stageDraw').innerHTML = stageSVG(car, layout(car));
+  $('meterBar').style.width = Math.min(100, vol / car.vol * 100) + '%';
+  $('meterText').textContent = count ? `Занято ${ru(vol)} из ${car.vol} м³` : 'Кузов пуст';
+  /* палитра */
+  $('palette').innerHTML = ITEMS.map(it => `<button type="button" class="press" data-add="${it.id}">${iconSVG(it)}<span>${it.name}</span>${state.items[it.id] ? `<b class="q num">${state.items[it.id]}</b>` : ''}</button>`).join('');
+  /* список */
+  const ids = ITEMS.filter(it => state.items[it.id] > 0);
+  $('slipList').innerHTML = ids.length ? ids.map(it => `<li><div>${it.one || it.name}</div><span>${ru(it.vol * state.items[it.id])} м³</span><div class="pm"><button type="button" data-sub="${it.id}" aria-label="Убрать: ${it.one || it.name}">−</button><b class="num">${state.items[it.id]}</b><button type="button" data-add1="${it.id}" aria-label="Добавить: ${it.one || it.name}">+</button></div></li>`).join('') : '<li class="empty" style="display:block">Пока пусто. Добавьте вещи или выберите готовый набор.</li>';
+  const heavy = ids.some(it => it.heavy);
+  $('heavy').hidden = !heavy; if (heavy) $('heavy').textContent = 'Пианино тяжелее 80 кг. Для него нужны такелажники: от 1 200 ₽ в час, минимум 4 часа.';
+  /* расчёт */
+  const carSum = car.rate * (car.near[0] + car.near[1]), mh = MAN_MIN, menSum = state.men * MAN_RATE * mh, total = carSum + menSum;
+  $('menOut').textContent = state.men;
+  $('calcRows').innerHTML = `<div class="row"><span>${car.name}: ${rub(car.rate)} × (${car.near[0]} ч + 1 ч подачи)</span><b>${rub(carSum)}</b></div>` + (state.men ? `<div class="row"><span>${state.men} ${plural(state.men,'грузчик','грузчика','грузчиков')}: ${state.men} × ${MAN_RATE} ₽ × ${mh} ч</span><b>${rub(menSum)}</b></div>` : '') + (v ? '' : '<div class="row"><span>Вещей больше, чем входит в фуру. Диспетчер разделит груз на две машины.</span></div>');
+  $('sum').textContent = rub(total); $('dockSum').textContent = 'от ' + rub(total); $('dockCar').textContent = car.name + (state.men ? ` и ${state.men} ${plural(state.men,'грузчик','грузчика','грузчиков')}` : '');
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === state.preset));
+  save();
+}
+let saving = false, booted = false;
+function save(){ if (!booted) return; const v = JSON.stringify({items:state.items, men:state.men, preset:state.preset}); if ($('cargo').value === v) return; $('cargo').value = v; saving = true; $('cargo').dispatchEvent(new Event('input', {bubbles:true})); saving = false; }
+$('cargo').addEventListener('input', () => { if (saving) return; try { const d = JSON.parse($('cargo').value); if (d && d.items){ state.items = {}; Object.entries(d.items).forEach(([id, n]) => { if (item(id) && n > 0) state.items[id] = Math.min(99, n | 0); }); state.men = Math.max(0, Math.min(6, d.men | 0)); state.preset = d.preset || ''; render(); } } catch (e) {} });
+function add(id, n){ state.items[id] = Math.max(0, Math.min(99, (state.items[id] || 0) + n)); if (!state.items[id]) delete state.items[id]; state.preset = ''; render(); }
+$('presets').innerHTML = PRESETS.map(p => `<button type="button" data-preset="${p.id}" aria-pressed="false">${p.name}</button>`).join('');
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = PRESETS.find(x => x.id === b.dataset.preset); state.items = {...p.set}; state.preset = p.id; render(); });
+$('palette').addEventListener('click', e => { const b = e.target.closest('button[data-add]'); if (!b) return; const sx = $('palette').scrollLeft; add(b.dataset.add, item(b.dataset.add).step || 1); $('palette').scrollLeft = sx; });
+$('slipList').addEventListener('click', e => { const a = e.target.closest('button[data-add1]'), s = e.target.closest('button[data-sub]'); if (a) add(a.dataset.add1, 1); if (s) add(s.dataset.sub, -1); });
+$('menMinus').addEventListener('click', () => { state.men = Math.max(0, state.men - 1); render(); });
+$('menPlus').addEventListener('click', () => { state.men = Math.min(6, state.men + 1); render(); });
+
+/* Цены */
+(function(){
+  const rows = []; FLEET.forEach(v => { rows.push(v); PRICE_ONLY.filter(p => p.after === v.id).forEach(p => rows.push(p)); });
+  const row = v => `<tr><td><b>${v.name}</b><span>${v.cap}, ${v.vol} м³</span></td><td class="r">от ${rub(v.rate)}</td><td data-l="Минимум в Москве">${v.near[0]}+${v.near[1]}, от ${rub(v.rate * (v.near[0] + v.near[1]))}</td><td data-l="В дальнем Подмосковье">${v.far[1] ? v.far[0] + '+' + v.far[1] : v.far[0] + ' ч'}, от ${rub(v.rate * (v.far[0] + v.far[1]))}</td><td data-l="За МКАД">${v.km} ₽/км</td><td data-l="Въезд в ТТК">${v.ttk === null ? 'по согласованию' : v.ttk ? rub(v.ttk) : 'бесплатно'}</td></tr>`;
+  $('priceTable').innerHTML = '<thead><tr><th>Машина</th><th>Час работы</th><th>Минимальный заказ, Москва и ближнее Подмосковье</th><th>Минимальный заказ, дальнее Подмосковье</th><th>Пробег за МКАД</th><th>Въезд в ТТК</th></tr></thead><tbody>' + rows.map(row).join('') + SPECIAL.map(s => `<tr><td><b>${s[0]}</b><span>${s[1]}</span></td><td class="r">от ${rub(s[2])}</td><td data-l="Минимум в Москве">7+1, от ${rub(s[3])}</td><td data-l="В дальнем Подмосковье">7+1, от ${rub(s[3])}</td><td data-l="За МКАД">${s[4]} ₽/км</td><td data-l="Въезд в ТТК">по согласованию</td></tr>`).join('') + '</tbody>';
+})();
+
+/* Вкладки: маршрут по хэшу */
+const VIEWS = ['kuzov','ceny','kompaniyam','voprosy'];
+function route(){
+  const h = location.hash.replace('#', ''), view = VIEWS.includes(h) ? h : 'kuzov';
+  VIEWS.forEach(v => { $('view-' + v).hidden = v !== view; });
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (view === 'kuzov') render(); else scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+/* Демо-отправка: никуда не уходит */
+const say = (el, good, text) => { el.hidden = false; el.style.borderColor = good ? INK : '#C92A2B'; el.textContent = text; };
+$('sendForm').addEventListener('submit', e => { e.preventDefault(); const d = $('phone').value.replace(/\D/g, '');
+  if (d.length < 10){ say($('sendOk'), false, 'Введите номер полностью, например +7 900 000-00-00.'); $('phone').focus(); return; }
+  say($('sendOk'), true, `Демо: список не отправлен. В рабочей версии диспетчер получит ваш номер, список вещей и расчёт на ${$('sum').textContent}.`); });
+const chat = () => { if (location.hash && location.hash !== '#kuzov') location.hash = 'kuzov'; say($('sendOk'), true, 'Демо: чат не открыт. В рабочей версии откроется мессенджер, а список вещей и расчёт уже будут в сообщении.'); requestAnimationFrame(() => $('sendOk').scrollIntoView({block:'center'})); };
+$('chatBtn').addEventListener('click', chat); $('chatDock').addEventListener('click', chat);
+$('bizForm').addEventListener('submit', e => { e.preventDefault();
+  if (!/.+@.+\..+/.test($('bizMail').value)){ say($('bizOk'), false, 'Укажите почту, на которую прислать договор и счёт.'); $('bizMail').focus(); return; }
+  say($('bizOk'), true, 'Демо: запрос не отправлен. В рабочей версии бухгалтерия пришлёт договор и счёт на указанную почту.'); });
+
+route(); booted = true;
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

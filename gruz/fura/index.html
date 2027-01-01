@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт сайта Фура Москва</title>
+<meta name="claude:search" content="Концепт нового сайта перевозок фурами 10 и 20 тонн из Москвы по России. На первом экране сразу видно, что возят, сколько стоит километр и час, и таблица цен рейса до шести городов с расчётом своего маршрута. Ниже чертежи двух машин в одном масштабе с числом паллет, четыре типа кузова, оплата и документы, короткая заявка с предварительной ценой. Белая страница с жёлтой табличкой длинномера. Демо-версия, сайт транспортной компании.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Overpass';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/overpass-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/overpass-latin-400-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1E2E-1E2F, U+1E4C-1E4D, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/overpass-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1A9, U+1AC-1B4, U+1B7, U+1C0-1F5, U+1F8-21B, U+21E-21F, U+226-233, U+237, U+242-245, U+24B-24C, U+250-254, U+256-257, U+259, U+25B, U+25F-261, U+263, U+265-266, U+268-269, U+26E-26F, U+272, U+279, U+27D-27E, U+283, U+288-28E, U+292, U+294-295, U+29E, U+2A1-2A4, U+2A6-2A7, U+2A9-2AC, U+2B0, U+2B2, U+2B7-2BA, U+2BC, U+2C7, U+2C9, U+2D6, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+32D, U+331, U+1E04-1E05, U+1E0C-1E0F, U+1E12-1E13, U+1E20-1E21, U+1E24-1E25, U+1E2E-1E2F, U+1E36-1E37, U+1E3C-1E3F, U+1E44-1E47, U+1E4A-1E4D, U+1E50-1E53, U+1E62-1E63, U+1E6C-1E71, U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1-20AB, U+20AD-20BF, U+2113, U+2C64, U+2C6D, U+2C72-2C73, U+A78B-A78D, U+A7AA}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/overpass-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/overpass-latin-600-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1E2E-1E2F, U+1E4C-1E4D, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/overpass-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1A9, U+1AC-1B4, U+1B7, U+1C0-1F5, U+1F8-21B, U+21E-21F, U+226-233, U+237, U+242-245, U+24B-24C, U+250-254, U+256-257, U+259, U+25B, U+25F-261, U+263, U+265-266, U+268-269, U+26E-26F, U+272, U+279, U+27D-27E, U+283, U+288-28E, U+292, U+294-295, U+29E, U+2A1-2A4, U+2A6-2A7, U+2A9-2AC, U+2B0, U+2B2, U+2B7-2BA, U+2BC, U+2C7, U+2C9, U+2D6, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+32D, U+331, U+1E04-1E05, U+1E0C-1E0F, U+1E12-1E13, U+1E20-1E21, U+1E24-1E25, U+1E2E-1E2F, U+1E36-1E37, U+1E3C-1E3F, U+1E44-1E47, U+1E4A-1E4D, U+1E50-1E53, U+1E62-1E63, U+1E6C-1E71, U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1-20AB, U+20AD-20BF, U+2113, U+2C64, U+2C6D, U+2C72-2C73, U+A78B-A78D, U+A7AA}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/overpass-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/overpass-latin-800-normal.woff2) format('woff2');unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1E2E-1E2F, U+1E4C-1E4D, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FFFD}
+@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/overpass-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1A9, U+1AC-1B4, U+1B7, U+1C0-1F5, U+1F8-21B, U+21E-21F, U+226-233, U+237, U+242-245, U+24B-24C, U+250-254, U+256-257, U+259, U+25B, U+25F-261, U+263, U+265-266, U+268-269, U+26E-26F, U+272, U+279, U+27D-27E, U+283, U+288-28E, U+292, U+294-295, U+29E, U+2A1-2A4, U+2A6-2A7, U+2A9-2AC, U+2B0, U+2B2, U+2B7-2BA, U+2BC, U+2C7, U+2C9, U+2D6, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+32D, U+331, U+1E04-1E05, U+1E0C-1E0F, U+1E12-1E13, U+1E20-1E21, U+1E24-1E25, U+1E2E-1E2F, U+1E36-1E37, U+1E3C-1E3F, U+1E44-1E47, U+1E4A-1E4D, U+1E50-1E53, U+1E62-1E63, U+1E6C-1E71, U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1-20AB, U+20AD-20BF, U+2113, U+2C64, U+2C6D, U+2C72-2C73, U+A78B-A78D, U+A7AA}
+</style>
+<style>
+/* Идея: справочник перевозчика. Сначала ответы на вопросы заказчика — что возят, почём и до какого города, — и только потом заявка. Всё набрано как тарифная сетка: таблицы, крупные цифры, чертежи машин в одном масштабе. Один яркий элемент: жёлтая табличка длинномера с главными цифрами. */
+:root{--paper:#FFFFFF;--ink:#000000;--grey:#5C626B;--line:#D5D8DD;--band:#F2F3F5;--plate:#FFD500;--red:#E2231A;
+--sans:'Overpass','Arial Narrow',Arial,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--sans)}
+h1,h2,p{margin:0}a{color:inherit}
+h2{font:800 clamp(26px,5.8vw,38px)/1.08 var(--sans);letter-spacing:-.01em;padding-top:14px;border-top:4px solid var(--ink);text-wrap:balance}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.sec{padding:30px 0}
+.sec[id],#ceny{scroll-margin-top:70px}
+.intro{margin-top:8px;color:var(--grey);max-width:62ch}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 20px 9px;background:var(--ink);color:var(--paper);font:800 17px/1.15 var(--sans);text-decoration:none;text-align:center;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.btn.line{background:var(--paper);color:var(--ink)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (min-width:980px){.sec{padding:44px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.concept{background:var(--band);font-size:13.5px;line-height:1.35;padding:7px 0}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:54px}
+.top b{font:800 19px/1 var(--sans);white-space:nowrap}
+.top nav{display:none;gap:22px;font-weight:600}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top .tel{font:800 18px/1 var(--sans);text-decoration:none;white-space:nowrap}
+@media (min-width:860px){.top nav{display:flex}}
+</style>
+<div class="concept"><div class="wrap"><b>Концепт редизайна fura-moscow.ru для тестового задания.</b> Это не сайт компании: заявки никуда не отправляются.</div></div>
+<header class="top">
+  <div class="wrap">
+    <b>Фура Москва</b>
+    <nav aria-label="Разделы"><a href="#ceny">Цены</a><a href="#mashiny">Машины</a><a href="#kuzova">Кузова</a><a href="#oplata">Оплата</a><a href="#zayavka">Заявка</a></nav>
+    <a class="tel num" href="tel:+79264243909">8 (926) 424-39-09</a>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{padding:24px 0 30px}
+.hero .wrap{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+h1{font:800 clamp(35px,9.2vw,62px)/1.02 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.hero .lead{margin-top:12px;font-size:18px;max-width:46ch}
+.plate{margin:18px 0 0;background:var(--plate);border:4px solid var(--red);border-radius:8px;display:grid;grid-template-columns:1fr 1fr}
+.plate div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:11px 12px 8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.plate div:nth-child(2n){border-right:0}
+.plate div:nth-last-child(-n+2){border-bottom:0}
+.plate dt{font-size:14px;line-height:1.25}
+.plate dd{margin:0;font:800 clamp(21px,5.6vw,27px)/1.1 var(--sans);white-space:nowrap}
+.acts{display:grid;gap:10px;margin-top:16px}
+.fares{width:100%;border-collapse:collapse;margin-top:14px}
+.fares th,.fares td{padding:11px 0 5px 10px;text-align:right;vertical-align:baseline;font-weight:400}
+.fares th:first-child,.fares td:first-child{text-align:left;padding-left:0}
+.fares thead th{font-size:13.5px;line-height:1.25;font-weight:600;color:var(--grey);padding:0 0 8px 10px;vertical-align:bottom;border-bottom:2px solid var(--ink)}
+.fares tbody th{font-weight:600;line-height:1.25}
+.fares tbody th small{display:block;font-size:13.5px;font-weight:400;color:var(--grey)}
+.fares .km{color:var(--grey);white-space:nowrap}
+.fares .p{font-weight:800;font-size:clamp(17px,4.5vw,20px);white-space:nowrap}
+.fares .road td{padding:0 0 9px;border-bottom:1px solid var(--line)}
+.fares .road i{display:block;position:relative;height:3px;background:var(--red)}
+.fares .road i::after{content:"";position:absolute;right:-5px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.fares .own th,.fares .own td{padding-top:14px;padding-bottom:12px;vertical-align:middle}
+.fares .own label{margin-right:10px}
+.fares .own input{width:86px;min-height:46px;padding:8px 8px 5px;border:2px solid var(--ink);border-radius:6px;font:600 17px var(--sans);color:var(--ink);text-align:right;background:var(--paper)}
+.fares .n{display:none}
+@media (max-width:559px){.fares .w,.fares .u{display:none}.fares .n{display:inline}.fares th,.fares td{padding-left:8px}.fares tbody th{font-size:16px}.fares .own input{width:74px}}
+@media (max-width:370px){.fares tbody th{font-size:15px}.fares .p{font-size:16px}}
+.note{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--grey)}
+@media (min-width:560px){.acts{grid-template-columns:auto auto;justify-content:start}}
+@media (min-width:980px){.hero{padding:44px 0 40px}.hero .wrap{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:60px;align-items:start}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Фуры 10 и 20 тонн из Москвы по России</h1>
+      <p class="lead">Тент, изотерм, рефрижератор и открытая площадка. По Москве и области работаем почасово. Диспетчер на связи каждый день с 9:00 до 22:00.</p>
+      <dl class="plate num">
+        <div><dt>за километр по России</dt><dd>от 50 ₽</dd></div>
+        <div><dt>за час по Москве и области</dt><dd>от 1 800 ₽</dd></div>
+        <div><dt>груз в одной машине</dt><dd>до 20 тонн</dd></div>
+        <div><dt>европаллеты в кузове 13,6 м</dt><dd>до 33 штук</dd></div>
+      </dl>
+      <div class="acts">
+        <a class="btn num" href="tel:+79264243909">Позвонить: 8 (926) 424-39-09</a>
+        <a class="btn line" href="#zayavka">Оставить заявку</a>
+      </div>
+    </div>
+    <div id="ceny">
+      <h2>Сколько стоит рейс из Москвы</h2>
+      <table class="fares num">
+        <thead><tr><th scope="col">Куда</th><th scope="col"><span class="w">Путь</span><span class="n">км</span></th><th scope="col"><span class="w">Фура 10–15&nbsp;т, от</span><span class="n">10–15&nbsp;т, от&nbsp;₽</span></th><th scope="col"><span class="w">Фура 20&nbsp;т, от</span><span class="n">20&nbsp;т, от&nbsp;₽</span></th></tr></thead>
+        <tbody id="fares"></tbody>
+      </table>
+      <p class="note">Цена равна километрам, умноженным на тариф, но не меньше минимального заказа. Расстояния примерные. Точную ставку назовёт диспетчер.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.fleet{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+.truck{margin:0 0 24px}
+.truck:last-child{margin-bottom:0}
+.truck figcaption b{display:block;font:800 21px/1.2 var(--sans)}
+.truck figcaption span{color:var(--grey)}
+.truck svg{display:block;width:100%;height:auto;margin-top:8px}
+.truck svg *,.body svg *{vector-effect:non-scaling-stroke}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec th,.spec td{padding:10px 0 7px 12px;text-align:right;vertical-align:baseline;border-bottom:1px solid var(--line);font-weight:400}
+.spec th:first-child{text-align:left;padding-left:0}
+.spec thead th{font-weight:800;font-size:17px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.spec td{font-weight:600;white-space:nowrap}
+.spec tbody th small{display:block;font-size:13.5px;color:var(--grey)}
+@media (min-width:980px){.fleet{grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:60px;align-items:start}}
+</style>
+<section class="sec" id="mashiny">
+  <div class="wrap">
+    <h2>Две машины в одном масштабе</h2>
+    <div class="fleet">
+      <div>
+        <figure class="truck"><figcaption><b>Фура 10–15 тонн</b><span>Кузов 8,2–8,6 м, 18 европаллет, есть гидролифт</span></figcaption><div id="draw15"></div></figure>
+        <figure class="truck"><figcaption><b>Фура 20 тонн</b><span>Кузов 13,6 м, 33 европаллеты, объём 82–96 м³</span></figcaption><div id="draw20"></div></figure>
+      </div>
+      <table class="spec num">
+        <thead><tr><th scope="col"></th><th scope="col">10–15 т</th><th scope="col">20 т</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Длина кузова</th><td>8,2–8,6 м</td><td>12–13,6 м</td></tr>
+          <tr><th scope="row">Ширина</th><td>2,45 м</td><td>2,45 м</td></tr>
+          <tr><th scope="row">Высота</th><td>2,5 м</td><td>2,5–2,8 м</td></tr>
+          <tr><th scope="row">Объём</th><td>около 50 м³</td><td>82–96 м³</td></tr>
+          <tr><th scope="row">Европаллеты<small>в один ярус, расчёт по длине кузова</small></th><td>18 шт.</td><td>33 шт.</td></tr>
+          <tr><th scope="row">Гидролифт</th><td>есть</td><td>уточняйте</td></tr>
+          <tr><th scope="row">Километр по России</th><td>от 50 ₽</td><td>от 75 ₽</td></tr>
+          <tr><th scope="row">Час по Москве и области</th><td>от 1 800 ₽</td><td>от 2 300 ₽</td></tr>
+          <tr><th scope="row">Минимальный заказ<small>7 часов работы и 1 час подачи</small></th><td>14 400 ₽</td><td>18 400 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.bodies{display:grid;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.body{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.body svg{display:block;width:112px;height:auto}
+.body b{display:block;font:800 20px/1.2 var(--sans)}
+.body span{display:block;color:var(--grey);line-height:1.4;margin-top:2px}
+@media (min-width:760px){.bodies{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:60px}}
+</style>
+<section class="sec" id="kuzova">
+  <div class="wrap">
+    <h2>Четыре типа кузова</h2>
+    <div class="bodies">
+      <div class="body"><div data-body="tent"></div><div><b>Тент</b><span>Загружается сзади, сбоку и сверху.</span></div></div>
+      <div class="body"><div data-body="iso"></div><div><b>Изотерм</b><span>Закрытый утеплённый фургон, держит температуру груза в пути. Загрузка задняя.</span></div></div>
+      <div class="body"><div data-body="ref"></div><div><b>Рефрижератор</b><span>Держит от +20 до −20&nbsp;°C. Загрузка задняя.</span></div></div>
+      <div class="body"><div data-body="open"></div><div><b>Открытая площадка</b><span>Борт 0,5–0,7 м, груз высотой до 2,5 м.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pay{margin:14px 0 0}
+.pay div{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px;padding:13px 0 11px;border-bottom:1px solid var(--line)}
+.pay dt{font-weight:800}
+.pay dd{margin:0}
+@media (min-width:700px){.pay div{grid-template-columns:240px minmax(0,1fr)}}
+</style>
+<section class="sec" id="oplata">
+  <div class="wrap">
+    <h2>Оплата и документы</h2>
+    <dl class="pay">
+      <div><dt>По счёту</dt><dd>Безналичный расчёт с НДС 22%, предоплата 100%.</dd></div>
+      <div><dt>Наличными</dt><dd>При выгрузке.</dd></div>
+      <div><dt>Документы</dt><dd>Счёт, счёт-фактура и акт. Отправляем по ЭДО или почтой.</dd></div>
+      <div><dt>Грузчики</dt><dd>От 700 ₽ в час за человека, минимальный заказ 4 часа.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.order{background:var(--band)}
+.form{display:grid;gap:14px 20px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.f{min-width:0;border:0;margin:0;padding:0}
+.f.wide{grid-column:1/-1}
+.f>label,.f>legend{display:block;font-size:14.5px;font-weight:600;line-height:1.3;margin-bottom:5px;padding:0}
+.f input:not([type=radio]),.f select{width:100%;min-height:50px;padding:9px 12px 6px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);font:400 17px var(--sans);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 6px 5px;font-weight:600;font-size:16px;line-height:1.2;text-align:center;cursor:pointer}
+.seg input:checked+label{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+label{outline:3px solid var(--red);outline-offset:-3px}
+.hint{grid-column:1/-1;font-size:15px;line-height:1.4}
+.hint.bad{color:#B3170F;font-weight:600}
+.quote{grid-column:1/-1;border-top:4px solid var(--ink);padding-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px}
+.quote span{font-weight:600}
+.quote b{font:800 clamp(30px,8vw,46px)/1.05 var(--sans);white-space:nowrap}
+.quote small{flex-basis:100%;font-size:15px;line-height:1.45;color:var(--grey)}
+.send{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.result{grid-column:1/-1;font-size:15.5px;padding:10px 12px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
+.result.bad{border-color:#B3170F;color:#B3170F}
+@media (min-width:760px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}.f.wide{grid-column:auto}.send{grid-template-columns:auto auto auto;justify-content:start}}
+</style>
+<section class="sec order" id="zayavka">
+  <div class="wrap">
+    <h2>Заявка на рейс</h2>
+    <p class="intro">Достаточно города и телефона. Остальное можно уточнить по звонку.</p>
+    <form class="form" id="order" novalidate>
+      <div class="f wide"><label for="oTo">Куда везём</label><select id="oTo">
+        <option value="">Выберите направление</option>
+        <option value="msk">По Москве и области, почасово</option>
+        <option value="nn" data-km="420">Нижний Новгород</option>
+        <option value="vrn" data-km="520">Воронеж</option>
+        <option value="spb" data-km="710">Санкт-Петербург</option>
+        <option value="kzn" data-km="820">Казань</option>
+        <option value="rnd" data-km="1080">Ростов-на-Дону</option>
+        <option value="ekb" data-km="1800">Екатеринбург</option>
+        <option value="other">Другой город</option>
+      </select></div>
+      <div class="f" id="kmField"><label for="oKm">Расстояние, км</label><input type="number" id="oKm" inputmode="numeric" min="0" max="9999" step="10"></div>
+      <div class="f"><label for="oDate">Когда подать машину</label><input type="date" id="oDate"></div>
+      <div class="f"><label for="oWeight">Вес груза, т</label><input type="number" id="oWeight" inputmode="decimal" min="0" max="99" step="0.5"></div>
+      <div class="f"><label for="oPallets">Европаллет, шт.</label><input type="number" id="oPallets" inputmode="numeric" min="0" max="99" step="1"></div>
+      <div class="f"><label for="oMen">Грузчики, чел.</label><input type="number" id="oMen" inputmode="numeric" min="0" max="8" step="1" value="0"></div>
+      <fieldset class="f wide"><legend>Машина</legend><div class="seg"><input type="radio" name="truck" id="oTruck15" value="t15"><label for="oTruck15">Фура 10–15 т</label><input type="radio" name="truck" id="oTruck20" value="t20" checked><label for="oTruck20">Фура 20 т</label></div></fieldset>
+      <div class="f wide"><label for="oBody">Кузов</label><select id="oBody"><option value="tent">Тент</option><option value="iso">Изотерм</option><option value="ref">Рефрижератор</option><option value="open">Открытая площадка</option></select></div>
+      <fieldset class="f wide"><legend>Оплата</legend><div class="seg"><input type="radio" name="pay" id="oPayBank" value="bank" checked><label for="oPayBank">По счёту с НДС</label><input type="radio" name="pay" id="oPayCash" value="cash"><label for="oPayCash">Наличными</label></div></fieldset>
+      <p class="hint" id="truckNote" hidden></p>
+      <div class="quote" aria-live="polite"><span>Предварительно</span><b class="num" id="quote" hidden></b><small class="num" id="quoteWhy"></small></div>
+      <div class="f wide"><label for="oPhone">Телефон для связи</label><input type="tel" id="oPhone" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div>
+      <div class="send">
+        <button class="btn" type="submit">Отправить заявку</button>
+        <button class="btn line" type="button" id="chatBtn">Написать в мессенджер</button>
+        <a class="btn line num" href="tel:+79264243909">Позвонить: 8 (926) 424-39-09</a>
+      </div>
+      <p class="result" id="result" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{padding:26px 0 34px;font-size:15px;line-height:1.5;color:var(--grey)}
+.foot b{color:var(--ink)}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>ООО «Трамплин».</b> 142321, Московская обл., г. Чехов, д. Манушкино, ул. Совхозная, стр. 3. Диспетчер: <a class="num" href="tel:+79264243909">8 (926) 424-39-09</a>, ежедневно с 9:00 до 22:00.</p>
+    <p>Машины до 10 тонн и грузчики по Москве и области: <a href="../gazel/">концепт сайта «Газель мебель»</a>.</p>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ');
+const rub = n => money(n) + ' ₽';
+const TRUCKS = { t15:{name:'Фура 10–15 т', rate:1800, km:50, tons:15, pallets:18}, t20:{name:'Фура 20 т', rate:2300, km:75, tons:20, pallets:33} };
+const MIN_H = 7, FEED_H = 1, MAN_RATE = 700, MAN_MIN = 4;
+const minOrder = t => t.rate * (MIN_H + FEED_H);
+const trip = (t, km) => Math.max(km * t.km, minOrder(t));
+
+/* Таблица цен до городов */
+const CITIES = [['Нижний Новгород', 420], ['Воронеж', 520], ['Санкт-Петербург', 710], ['Казань', 820], ['Ростов-на-Дону', 1080], ['Екатеринбург', 1800]];
+(function(){
+  const far = CITIES[CITIES.length - 1][1];
+  const cur = '<span class="u"> ₽</span>';
+  let h = `<tr><th scope="row">Москва и область<small>по часам: 7 часов работы и 1 час подачи</small></th><td class="km">—</td><td class="p">${money(minOrder(TRUCKS.t15))}${cur}</td><td class="p">${money(minOrder(TRUCKS.t20))}${cur}</td></tr><tr class="road" aria-hidden="true"><td colspan="4"></td></tr>`;
+  CITIES.forEach(([name, km]) => { h += `<tr><th scope="row">${name}</th><td class="km">${money(km)}<span class="u"> км</span></td><td class="p">${money(trip(TRUCKS.t15, km))}${cur}</td><td class="p">${money(trip(TRUCKS.t20, km))}${cur}</td></tr><tr class="road" aria-hidden="true"><td colspan="4"><i style="width:${(km / far * 98).toFixed(1)}%"></i></td></tr>`; });
+  h += `<tr class="own"><th scope="row" colspan="2"><label for="ownKm">Свой маршрут, км</label> <input type="number" id="ownKm" inputmode="numeric" min="0" max="9999" step="10" placeholder="350"></th><td class="p" id="own15">—</td><td class="p" id="own20">—</td></tr>`;
+  $('fares').innerHTML = h;
+  $('ownKm').addEventListener('input', () => { const km = Math.round(parseFloat($('ownKm').value)) || 0; const cur = '<span class="u"> ₽</span>'; $('own15').innerHTML = km > 0 ? money(trip(TRUCKS.t15, km)) + cur : '—'; $('own20').innerHTML = km > 0 ? money(trip(TRUCKS.t20, km)) + cur : '—'; });
+})();
+
+/* Чертежи: вид сбоку и вид сверху, обе машины в одном масштабе (50 единиц на метр) */
+function drawing(kind){
+  const S = 50, P = 14, t20 = kind === 't20';
+  const T = t20 ? {L:13.6, H:2.7, bx:2.55, floor:1.25, cabL:2.25, cabH:3.55, cols:11, label:'13,6 м'} : {L:8.2, H:2.5, bx:2.3, floor:1.2, cabL:2.05, cabH:3.15, cols:6, label:'8,2 м'};
+  const W = Math.round((2.55 + 13.6 + .5) * S + P * 2), G = P + 4.1 * S, X = m => P + m * S, Y = m => G - m * S;
+  const planY = G + 40, planH = 2.45 * S, Hh = planY + planH + 70;
+  const line = 'fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"', solid = 'fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"';
+  let g = '';
+  /* вид сбоку */
+  g += `<path d="M0 ${G}H${W}" ${line}/>`;
+  g += t20 ? `<rect x="${X(T.cabL - .2)}" y="${Y(1.05)}" width="${3.1 * S}" height="${.22 * S}" ${solid}/><rect x="${X(T.bx + 1)}" y="${Y(T.floor)}" width="${(T.L - 1) * S}" height="${.16 * S}" ${solid}/><path d="M${X(T.bx + 3.4)} ${Y(T.floor - .16)}V${Y(.12)}M${X(T.bx + 3.15)} ${Y(.12)}h${.5 * S}" ${line}/>`
+           : `<rect x="${X(T.cabL - .2)}" y="${Y(T.floor)}" width="${(T.bx + T.L - T.cabL + .2) * S}" height="${.22 * S}" ${solid}/><rect x="${X(T.bx + T.L + .07)}" y="${Y(T.floor + 1.7)}" width="${.1 * S}" height="${1.7 * S}" ${solid}/>`;
+  g += `<rect x="${X(T.bx)}" y="${Y(T.floor + T.H)}" width="${T.L * S}" height="${T.H * S}" ${solid}/>`;
+  for (let m = 1.7; m < T.L - .5; m += 1.7) g += `<path d="M${X(T.bx + m)} ${Y(T.floor + T.H)}V${Y(T.floor)}" fill="none" stroke="#C3C7CE" stroke-width="1"/>`;
+  g += `<path d="M${X(0)} ${Y(.6)}V${Y(T.cabH - 1.25)}L${X(.32)} ${Y(T.cabH)}H${X(T.cabL)}V${Y(.6)}Z" ${solid}/><path d="M${X(.14)} ${Y(T.cabH - 1.25)}L${X(.42)} ${Y(T.cabH - .2)}H${X(1.15)}V${Y(T.cabH - 1.25)}Z" fill="#E6E9ED" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const wheels = t20 ? [1.15, 4.35, T.bx + T.L - 4.3, T.bx + T.L - 3.0, T.bx + T.L - 1.7] : [1.15, T.bx + T.L - 2.8, T.bx + T.L - 1.5];
+  wheels.forEach(x => { g += `<circle cx="${X(x)}" cy="${Y(.52)}" r="${.52 * S}" ${solid}/><circle cx="${X(x)}" cy="${Y(.52)}" r="${.2 * S}" ${line}/>`; });
+  /* вид сверху: кузов с европаллетами 1,2 × 0,8 м, три в ряд */
+  g += `<rect x="${X(0)}" y="${planY + .06 * S}" width="${T.cabL * S}" height="${planH - .12 * S}" rx="9" ${solid}/><rect x="${X(T.bx)}" y="${planY}" width="${T.L * S}" height="${planH}" ${solid}/>`;
+  for (let i = 0; i < T.cols; i++) for (let j = 0; j < 3; j++) g += `<rect x="${X(T.bx + .08 + i * 1.215)}" y="${planY + (.035 + j * .805) * S}" width="${1.15 * S}" height="${.77 * S}" fill="#E6E9ED" stroke="#000" stroke-width="1"/>`;
+  /* размерная линия */
+  const dy = planY + planH + 20;
+  g += `<path d="M${X(T.bx)} ${dy - 9}v18M${X(T.bx + T.L)} ${dy - 9}v18M${X(T.bx)} ${dy}H${X(T.bx + T.L)}" fill="none" stroke="#E2231A" stroke-width="1.6"/><text x="${X(T.bx + T.L / 2)}" y="${dy + 40}" text-anchor="middle" font-family="'Overpass',Arial,sans-serif" font-weight="800" font-size="34">${T.label}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.round(Hh)}" role="img" aria-label="${TRUCKS[kind].name}: вид сбоку и вид сверху с европаллетами, длина кузова ${T.label}">${g}</svg>`;
+}
+$('draw15').innerHTML = drawing('t15'); $('draw20').innerHTML = drawing('t20');
+
+/* Значки кузовов */
+function bodyIcon(type){
+  const st = 'fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"', ln = 'fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round"';
+  let g = `<path d="M4 104H236" ${ln}/><circle cx="168" cy="92" r="12" ${st}/><circle cx="198" cy="92" r="12" ${st}/><path d="M52 80V102M44 102h16" ${ln}/>`;
+  if (type === 'open') g = `<rect x="12" y="60" width="216" height="18" ${st}/><rect x="58" y="24" width="96" height="36" ${st}/><path d="M58 24l96 36M154 24L58 60" fill="none" stroke="#C3C7CE" stroke-width="1"/>` + g;
+  else { g = `<rect x="12" y="14" width="216" height="64" ${st}/>` + g;
+    if (type === 'tent') for (let x = 34; x < 228; x += 22) g += `<path d="M${x} 14V78" fill="none" stroke="#C3C7CE" stroke-width="1"/><path d="M${x - 11} 70v8" ${ln}/>`;
+    else g += `<rect x="18" y="20" width="204" height="52" fill="none" stroke="#000" stroke-width="1"/>`;
+    if (type === 'ref') g += `<rect x="2" y="22" width="12" height="30" ${st}/><path d="M5 30h6M5 37h6M5 44h6" ${ln}/>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 110" aria-hidden="true">${g}</svg>`;
+}
+document.querySelectorAll('[data-body]').forEach(el => { el.innerHTML = bodyIcon(el.dataset.body); });
+
+/* Заявка: предварительная цена */
+let manualTruck = false;
+const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+function recalc(){
+  const weight = num('oWeight'), pallets = num('oPallets'), men = Math.min(8, Math.floor(num('oMen'))), dest = $('oTo').value, body = $('oBody').value;
+  if (!manualTruck && (weight || pallets)) $((weight > 15 || pallets > 18) ? 'oTruck20' : 'oTruck15').checked = true;
+  const key = document.querySelector('input[name="truck"]:checked').value, t = TRUCKS[key], notes = [];
+  let bad = false;
+  if (weight > 20 || pallets > 33){ notes.push('Груз больше одной фуры: диспетчер разделит его на две машины.'); bad = true; }
+  else if (weight > t.tons || pallets > t.pallets){ notes.push('Груз не входит в фуру 10–15 т: нужна фура 20 т.'); bad = true; }
+  else if (!manualTruck && (weight || pallets)) notes.push('Машину подобрали по весу и числу паллет. Можно выбрать другую.');
+  if (body !== 'tent') notes.push('Ставку для этого кузова подтвердит диспетчер.');
+  $('truckNote').hidden = !notes.length; $('truckNote').textContent = notes.join(' '); $('truckNote').classList.toggle('bad', bad);
+  $('kmField').hidden = dest === 'msk' || dest === '';
+  const km = Math.round(num('oKm')), menSum = men * MAN_RATE * MAN_MIN, menText = men ? ` Грузчики: ${men} × ${MAN_RATE} ₽ × ${MAN_MIN} ч = ${rub(menSum)}.` : '';
+  $('quote').hidden = !dest;
+  if (!dest){ $('quoteWhy').textContent = 'Выберите направление, и здесь появится цена.'; return; }
+  if (dest === 'msk'){ $('quote').textContent = 'от ' + rub(minOrder(t) + menSum); $('quoteWhy').textContent = `${t.name}: ${rub(t.rate)} × (${MIN_H} ч + ${FEED_H} ч подачи) = ${rub(minOrder(t))}. Каждый следующий час ${rub(t.rate)}.${menText}`; return; }
+  if (!km){ $('quote').textContent = 'по звонку'; $('quoteWhy').textContent = 'Укажите расстояние или оставьте пустым: диспетчер посчитает сам.' + menText; return; }
+  const byKm = km * t.km, base = Math.max(byKm, minOrder(t));
+  $('quote').textContent = 'от ' + rub(base + menSum);
+  $('quoteWhy').textContent = `${t.name}: ${money(km)} км × ${t.km} ₽ = ${rub(byKm)}.` + (byKm < minOrder(t) ? ` Это меньше минимального заказа ${rub(minOrder(t))}, считаем его.` : '') + menText;
+}
+(function(){ const d = new Date(); $('oDate').min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+$('oTo').addEventListener('change', () => { const km = $('oTo').selectedOptions[0].dataset.km; $('oKm').value = km || ''; });
+document.querySelectorAll('input[name="truck"]').forEach(r => ['input', 'change'].forEach(ev => r.addEventListener(ev, () => { manualTruck = true; })));
+$('order').addEventListener('input', recalc);
+$('order').addEventListener('change', recalc);
+
+/* Демо-отправка: никуда не уходит */
+const say = (bad, text) => { const r = $('result'); r.hidden = false; r.className = bad ? 'result bad' : 'result'; r.textContent = text; };
+$('order').addEventListener('submit', e => { e.preventDefault();
+  if ($('oPhone').value.replace(/\D/g, '').length < 10){ say(true, 'Впишите телефон полностью: без него диспетчер не сможет перезвонить.'); $('oPhone').focus(); return; }
+  say(false, 'Демо: заявка не отправлена. В рабочей версии диспетчер получит её и перезвонит, чтобы подтвердить машину и ставку.'); });
+$('chatBtn').addEventListener('click', () => say(false, 'Демо: чат не открыт. В рабочей версии заявка откроется готовым сообщением в мессенджере диспетчера.'));
+recalc();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
