@@ -89,6 +89,8 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}
 .meter i{flex:1;height:12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--wall);overflow:hidden;display:block}
 .meter i b{display:block;height:100%;background:var(--strap);width:0;transition:width .25s}
 .meter span{white-space:nowrap;font-weight:600}
+.why{font-size:14px;line-height:1.35;color:var(--muted);margin-top:2px}
+.full{margin-top:8px;font-size:14px;line-height:1.4;background:var(--ply);border:2.5px solid var(--ink);border-radius:12px;padding:8px 10px}
 .pal-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin:2px 2px 0}
 .pal-h h2{font-size:18px}
 .pal-h span{font-size:13.5px;color:var(--muted)}
@@ -96,6 +98,8 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}
 .palette::-webkit-scrollbar{display:none}
 .palette button{flex:none;scroll-snap-align:start;width:104px;padding:8px 6px 8px;display:grid;gap:4px;justify-items:center;font-size:13px;font-weight:600;line-height:1.2;text-align:center;position:relative}
 .palette svg{width:72px;height:50px;display:block}
+.palette button:disabled{opacity:.38;box-shadow:none;cursor:default}
+.palette button:disabled:active{transform:none}
 .palette .q{position:absolute;top:-8px;right:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--strap);border:2.5px solid var(--ink);font:700 12px/21px var(--display);text-align:center;padding:0 4px}
 @media (min-width:980px){
   .tool{grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
@@ -109,6 +113,7 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}
 .slip li span{color:var(--muted);font-size:13px;white-space:nowrap}
 .slip .pm{display:flex;align-items:center;gap:6px}
 .slip .pm button{width:32px;height:32px;border:2.5px solid var(--ink);border-radius:10px;background:var(--white);font:700 17px/1 var(--body);cursor:pointer}
+.slip .pm button:disabled{opacity:.35;cursor:default}
 .slip .pm b{min-width:20px;text-align:center}
 .slip .empty{font-size:15px;color:var(--muted);padding:6px 0}
 .slip .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
@@ -135,10 +140,12 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}
       </div>
       <div class="stage" aria-live="polite">
         <div class="stage-top"><h2 id="carName">Газель</h2><span id="carSpec" class="num"></span></div>
+        <p class="why" id="why" hidden></p>
         <div id="stageDraw" aria-hidden="true"></div>
         <div class="meter num"><i><b id="meterBar"></b></i><span id="meterText"></span></div>
+        <p class="full" id="full" hidden></p>
       </div>
-      <div class="pal-h"><h2>Добавить вещь</h2><span>Схема условная: показывает заполнение</span></div>
+      <div class="pal-h"><h2>Добавить вещь</h2><span>Схема условная. Считаем, что мебель занимает до 80% объёма кузова</span></div>
       <div class="palette" id="palette"></div>
     </div>
     <aside class="slip" aria-label="Список вещей и расчёт">
@@ -333,28 +340,47 @@ const PRESETS = [
 
 /* Состояние */
 let state = {items:{...PRESETS[2].set}, men:2, preset:'flat1'};
-const totalVol = () => Object.entries(state.items).reduce((a, [id, n]) => a + item(id).vol * n, 0);
-function pickCar(){
-  const vol = totalVol(), ids = Object.keys(state.items).filter(id => state.items[id] > 0);
-  const up = Math.max(0, ...ids.map(id => item(id).up || 0)), len = Math.max(0, ...ids.map(id => Math.min(item(id).w, item(id).up ? item(id).w : Math.max(item(id).w, item(id).h))));
-  return FLEET.find(v => v.vol * RESERVE >= vol - 1e-9 && v.H >= up && v.L >= Math.min(len, 2.0)) || null;
+const volOf = items => Object.entries(items).reduce((a, [id, n]) => a + item(id).vol * n, 0);
+const countOf = items => Object.values(items).reduce((a, n) => a + n, 0);
+const usable = v => v.vol * RESERVE;
+const limitOf = id => id === 'box' ? 300 : 99;
+/* Проходит ли вещь в кузов: высокую везём стоя, остальное кладём вдоль кузова или ставим */
+function fits(it, v){ if (it.up) return it.up <= v.H && it.w <= v.L; const a = Math.max(it.w, it.h), b = Math.min(it.w, it.h); return a <= v.L || (a <= v.H && b <= v.L); }
+/* Самая маленькая машина, в которую входит всё. null, если груз не входит даже в фуру */
+function pickCar(items = state.items){
+  const vol = volOf(items), list = Object.keys(items).filter(id => items[id] > 0).map(item);
+  return FLEET.find(v => usable(v) >= vol - 1e-9 && list.every(it => fits(it, v))) || null;
 }
+/* Почему машина больше, чем нужно по объёму */
+function whyBigger(v, items = state.items){
+  const prev = FLEET[FLEET.indexOf(v) - 1];
+  if (!prev || usable(prev) < volOf(items) - 1e-9) return '';
+  const out = Object.keys(items).filter(id => items[id] > 0).map(item).filter(it => !fits(it, prev)), it = out.find(i => i.up) || out[0];
+  if (!it) return '';
+  return it.up ? `${it.one || it.name} везём стоя, поэтому нужен кузов высотой от ${String(it.up).replace('.', ',')} м.` : `${it.one || it.name} длиной ${ru(Math.max(it.w, it.h))} м не входит в машину поменьше.`;
+}
+/* Можно ли добавить ещё: только пока всё входит в одну машину */
+const canAdd = (id, n) => { const c = (state.items[id] || 0) + n; return c <= limitOf(id) && !!pickCar({...state.items, [id]: c}); };
 
-/* Укладка для схемы: ряды снизу вверх, высокие вещи на полу. Размер вещи на схеме = её доля объёма кузова */
-function layout(v){
-  const list = [];
-  Object.entries(state.items).forEach(([id, n]) => { const it = item(id), area = it.vol / (v.vol / (v.L * v.H)), a = it.w / it.h, h = Math.sqrt(area / a), w = a * h; for (let i = 0; i < n; i++) list.push({it, w, h}); });
+/* Укладка для схемы: полки снизу вверх, высокие вещи на полу. Площадь вещи на схеме равна её доле объёма кузова.
+   Все вещи в одном масштабе; если полки ложатся неплотно, укладка сжимается целиком, но не больше чем на четверть */
+function pack(list, L, H, k){
+  const rows = [], out = [], gap = .03;
+  for (const p of list){ const w = p.w * k, h = p.h * k; if (w > L + 1e-9) return null;
+    let row = rows.find(r => r.h + 1e-9 >= h && r.x + w <= L + 1e-9);
+    if (!row){ const last = rows[rows.length - 1], y = last ? last.y + last.h + gap : 0; if (y + h > H + 1e-9) return null; row = {y, h, x:0}; rows.push(row); }
+    out.push({it:p.it, x:row.x, y:row.y, w, h}); row.x += w + gap; }
+  return out;
+}
+function layout(v, items = state.items){
+  const depth = v.vol / (v.L * v.H), list = [];
+  Object.entries(items).forEach(([id, n]) => { const it = item(id), a = it.w / it.h, h = Math.sqrt(it.vol / depth / a), w = a * h; for (let i = 0; i < n; i++) list.push({it, w, h}); });
   list.sort((p, q) => q.h - p.h || q.w - p.w);
-  let last = [];
-  for (let k = 1, t = 0; t < 14; t++, k *= .94){
-    const out = []; let x = 0, y = 0, rowH = 0, ok = true; const gap = .04;
-    for (const p of list){ const w = p.w * k, h = p.h * k;
-      if (x + w > v.L - .06 + 1e-6){ y += rowH + gap; x = 0; rowH = 0; }
-      if (y + h > v.H - .05 + 1e-6 || w > v.L - .06){ ok = false; break; }
-      out.push({it:p.it, x, y, w, h}); x += w + gap; rowH = Math.max(rowH, h); }
-    if (ok) return out; last = out;
-  }
-  return last;
+  const L = v.L - .06, H = v.H - .06;
+  let best = pack(list, L, H, 1); if (best) return {placed:best, k:1};
+  let lo = .75, hi = 1; best = pack(list, L, H, lo); if (!best) return {placed:[], k:0};
+  for (let i = 0; i < 10; i++){ const mid = (lo + hi) / 2, r = pack(list, L, H, mid); if (r){ best = r; lo = mid; } else hi = mid; }
+  return {placed:best, k:lo};
 }
 const CABS = [
  {len:2.2, pts:[[0,.28],[0,.78],[.9,.98],[1.3,1.5],[2.2,1.5],[2.2,.28]], win:[[1.0,1.02],[1.36,1.42],[2.02,1.42],[2.02,1.02]], ch:.34, wr:.3, fw:.55},
@@ -384,31 +410,42 @@ function stageSVG(v, placed){
 const iconSVG = it => { const bw = 72, bh = 50, k = Math.min((bw - 8) / it.w, (bh - 8) / it.h), w = it.w * k, h = it.h * k; return `<svg viewBox="0 0 ${bw} ${bh}" aria-hidden="true">${it.draw((bw - w) / 2, bh - 4 - h, w, h, 2)}</svg>`; };
 
 function render(){
-  const vol = totalVol(), v = pickCar(), car = v || FLEET[FLEET.length - 1], count = Object.values(state.items).reduce((a, n) => a + n, 0);
-  $('carName').textContent = v ? car.name : 'Нужны две машины';
-  $('carSpec').textContent = `${car.cap}, ${car.vol} м³`;
-  $('stageDraw').innerHTML = stageSVG(car, layout(car));
-  $('meterBar').style.width = Math.min(100, vol / car.vol * 100) + '%';
-  $('meterText').textContent = count ? `Занято ${ru(vol)} из ${car.vol} м³` : 'Кузов пуст';
-  /* палитра */
-  $('palette').innerHTML = ITEMS.map(it => `<button type="button" class="press" data-add="${it.id}">${iconSVG(it)}<span>${it.name}</span>${state.items[it.id] ? `<b class="q num">${state.items[it.id]}</b>` : ''}</button>`).join('');
+  const count = countOf(state.items), vol = volOf(state.items), car = (count && pickCar()) || FLEET[0], cap = usable(car);
+  $('carName').textContent = count ? car.name : 'Кузов пуст';
+  $('carSpec').textContent = count ? `${car.cap}, ${car.vol} м³` : 'добавьте вещи или выберите набор';
+  $('stageDraw').innerHTML = stageSVG(car, count ? layout(car).placed : []);
+  $('meterBar').style.width = Math.min(100, vol / cap * 100) + '%';
+  $('meterText').textContent = count ? `Занято ${ru(vol)} из ${ru(cap)} м³` : '';
+  const why = count ? whyBigger(car) : ''; $('why').hidden = !why; $('why').textContent = why;
+  /* палитра: вещь, которая уже не входит в одну машину, добавить нельзя */
+  const noRoom = ITEMS.filter(it => (state.items[it.id] || 0) + (it.step || 1) <= limitOf(it.id) && !canAdd(it.id, it.step || 1));
+  $('palette').innerHTML = ITEMS.map(it => `<button type="button" class="press" data-add="${it.id}"${canAdd(it.id, it.step || 1) ? '' : ' disabled'}>${iconSVG(it)}<span>${it.name}</span>${state.items[it.id] ? `<b class="q num">${state.items[it.id]}</b>` : ''}</button>`).join('');
+  const atLimit = ITEMS.some(it => (state.items[it.id] || 0) + (it.step || 1) > limitOf(it.id));
+  $('full').hidden = !noRoom.length && !atLimit;
+  $('full').textContent = noRoom.length === ITEMS.length ? 'Фура заполнена, больше в одну машину не входит. Если вещей больше, позвоните: диспетчер посчитает вторую машину.'
+    : noRoom.length ? 'Фура почти заполнена: серые вещи в неё уже не входят. Если вещей больше, позвоните: диспетчер посчитает вторую машину.'
+    : 'Больше 99 одинаковых вещей и 300 коробок сайт не считает. Такой заказ проще обсудить с диспетчером по телефону.';
   /* список */
   const ids = ITEMS.filter(it => state.items[it.id] > 0);
-  $('slipList').innerHTML = ids.length ? ids.map(it => `<li><div>${it.one || it.name}</div><span>${ru(it.vol * state.items[it.id])} м³</span><div class="pm"><button type="button" data-sub="${it.id}" aria-label="Убрать: ${it.one || it.name}">−</button><b class="num">${state.items[it.id]}</b><button type="button" data-add1="${it.id}" aria-label="Добавить: ${it.one || it.name}">+</button></div></li>`).join('') : '<li class="empty" style="display:block">Пока пусто. Добавьте вещи или выберите готовый набор.</li>';
+  $('slipList').innerHTML = ids.length ? ids.map(it => `<li><div>${it.one || it.name}</div><span>${ru(it.vol * state.items[it.id])} м³</span><div class="pm"><button type="button" data-sub="${it.id}" aria-label="Убрать: ${it.one || it.name}">−</button><b class="num">${state.items[it.id]}</b><button type="button" data-add1="${it.id}" aria-label="Добавить: ${it.one || it.name}"${canAdd(it.id, 1) ? '' : ' disabled'}>+</button></div></li>`).join('') : '<li class="empty" style="display:block">Пока пусто. Добавьте вещи или выберите готовый набор.</li>';
   const heavy = ids.some(it => it.heavy);
   $('heavy').hidden = !heavy; if (heavy) $('heavy').textContent = 'Пианино тяжелее 80 кг. Для него нужны такелажники: от 1 200 ₽ в час, минимум 4 часа.';
   /* расчёт */
-  const carSum = car.rate * (car.near[0] + car.near[1]), mh = MAN_MIN, menSum = state.men * MAN_RATE * mh, total = carSum + menSum;
+  const carSum = car.rate * (car.near[0] + car.near[1]), menSum = state.men * MAN_RATE * MAN_MIN, total = carSum + menSum, menText = `${state.men} ${plural(state.men,'грузчик','грузчика','грузчиков')}`;
   $('menOut').textContent = state.men;
-  $('calcRows').innerHTML = `<div class="row"><span>${car.name}: ${rub(car.rate)} × (${car.near[0]} ч + 1 ч подачи)</span><b>${rub(carSum)}</b></div>` + (state.men ? `<div class="row"><span>${state.men} ${plural(state.men,'грузчик','грузчика','грузчиков')}: ${state.men} × ${MAN_RATE} ₽ × ${mh} ч</span><b>${rub(menSum)}</b></div>` : '') + (v ? '' : '<div class="row"><span>Вещей больше, чем входит в фуру. Диспетчер разделит груз на две машины.</span></div>');
-  $('sum').textContent = rub(total); $('dockSum').textContent = 'от ' + rub(total); $('dockCar').textContent = car.name + (state.men ? ` и ${state.men} ${plural(state.men,'грузчик','грузчика','грузчиков')}` : '');
+  $('calcRows').innerHTML = !count ? '' : `<div class="row"><span>${car.name}: ${rub(car.rate)} × (${car.near[0]} ч + 1 ч подачи)</span><b>${rub(carSum)}</b></div>` + (state.men ? `<div class="row"><span>${menText}: ${state.men} × ${MAN_RATE} ₽ × ${MAN_MIN} ч</span><b>${rub(menSum)}</b></div>` : '');
+  $('sum').textContent = count ? rub(total) : '—'; $('dockSum').textContent = count ? 'от ' + rub(total) : '—'; $('dockCar').textContent = count ? car.name + (state.men ? ` и ${menText}` : '') : 'Кузов пуст';
   document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === state.preset));
   save();
 }
 let saving = false, booted = false;
 function save(){ if (!booted) return; const v = JSON.stringify({items:state.items, men:state.men, preset:state.preset}); if ($('cargo').value === v) return; $('cargo').value = v; saving = true; $('cargo').dispatchEvent(new Event('input', {bubbles:true})); saving = false; }
-$('cargo').addEventListener('input', () => { if (saving) return; try { const d = JSON.parse($('cargo').value); if (d && d.items){ state.items = {}; Object.entries(d.items).forEach(([id, n]) => { if (item(id) && n > 0) state.items[id] = Math.min(99, n | 0); }); state.men = Math.max(0, Math.min(6, d.men | 0)); state.preset = d.preset || ''; render(); } } catch (e) {} });
-function add(id, n){ state.items[id] = Math.max(0, Math.min(99, (state.items[id] || 0) + n)); if (!state.items[id]) delete state.items[id]; state.preset = ''; render(); }
+/* восстановление после перезагрузки: берём только то, что входит в одну машину */
+$('cargo').addEventListener('input', () => { if (saving) return; try { const d = JSON.parse($('cargo').value), items = {};
+  Object.entries((d && d.items) || {}).forEach(([id, n]) => { n = Math.floor(+n); if (item(id) && n > 0) items[id] = Math.min(limitOf(id), n); });
+  if (!d || !d.items || (countOf(items) && !pickCar(items))) return;
+  state.items = items; state.men = Math.max(0, Math.min(6, Math.floor(+d.men) || 0)); state.preset = PRESETS.some(p => p.id === d.preset) ? d.preset : ''; render(); } catch (e) {} });
+function add(id, n){ if (n > 0 && !canAdd(id, n)) return; const c = Math.max(0, (state.items[id] || 0) + n); if (c) state.items[id] = c; else delete state.items[id]; state.preset = ''; render(); }
 $('presets').innerHTML = PRESETS.map(p => `<button type="button" data-preset="${p.id}" aria-pressed="false">${p.name}</button>`).join('');
 $('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = PRESETS.find(x => x.id === b.dataset.preset); state.items = {...p.set}; state.preset = p.id; render(); });
 $('palette').addEventListener('click', e => { const b = e.target.closest('button[data-add]'); if (!b) return; const sx = $('palette').scrollLeft; add(b.dataset.add, item(b.dataset.add).step || 1); $('palette').scrollLeft = sx; });
@@ -436,7 +473,8 @@ addEventListener('hashchange', route);
 /* Демо-отправка: никуда не уходит */
 const say = (el, good, text) => { el.hidden = false; el.style.borderColor = good ? INK : '#C92A2B'; el.textContent = text; };
 $('sendForm').addEventListener('submit', e => { e.preventDefault(); const d = $('phone').value.replace(/\D/g, '');
-  if (d.length < 10){ say($('sendOk'), false, 'Введите номер полностью, например +7 900 000-00-00.'); $('phone').focus(); return; }
+  if (!countOf(state.items)){ say($('sendOk'), false, 'Кузов пуст. Добавьте вещи или просто позвоните диспетчеру.'); return; }
+  if (d.length < 10 || d.length > 15){ say($('sendOk'), false, 'Введите номер полностью, например +7 900 000-00-00.'); $('phone').focus(); return; }
   say($('sendOk'), true, `Демо: список не отправлен. В рабочей версии диспетчер получит ваш номер, список вещей и расчёт на ${$('sum').textContent}.`); });
 const chat = () => { if (location.hash && location.hash !== '#kuzov') location.hash = 'kuzov'; say($('sendOk'), true, 'Демо: чат не открыт. В рабочей версии откроется мессенджер, а список вещей и расчёт уже будут в сообщении.'); requestAnimationFrame(() => $('sendOk').scrollIntoView({block:'center'})); };
 $('chatBtn').addEventListener('click', chat); $('chatDock').addEventListener('click', chat);

@@ -214,6 +214,7 @@ h1{font:800 clamp(35px,9.2vw,62px)/1.02 var(--sans);letter-spacing:-.02em;text-w
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg label{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 6px 5px;font-weight:600;font-size:16px;line-height:1.2;text-align:center;cursor:pointer}
 .seg input:checked+label{background:var(--ink);color:var(--paper)}
+.seg input:disabled+label{color:#8A9099;text-decoration:line-through;cursor:default}
 .seg input:focus-visible+label{outline:3px solid var(--red);outline-offset:-3px}
 .hint{grid-column:1/-1;font-size:15px;line-height:1.4}
 .hint.bad{color:#B3170F;font-weight:600}
@@ -242,10 +243,10 @@ h1{font:800 clamp(35px,9.2vw,62px)/1.02 var(--sans);letter-spacing:-.02em;text-w
         <option value="ekb" data-km="1800">Екатеринбург</option>
         <option value="other">Другой город</option>
       </select></div>
-      <div class="f" id="kmField"><label for="oKm">Расстояние, км</label><input type="number" id="oKm" inputmode="numeric" min="0" max="9999" step="10"></div>
+      <div class="f" id="kmField"><label for="oKm">Расстояние, км</label><input type="number" id="oKm" inputmode="numeric" min="0" max="10000" step="1"></div>
       <div class="f"><label for="oDate">Когда подать машину</label><input type="date" id="oDate"></div>
-      <div class="f"><label for="oWeight">Вес груза, т</label><input type="number" id="oWeight" inputmode="decimal" min="0" max="99" step="0.5"></div>
-      <div class="f"><label for="oPallets">Европаллет, шт.</label><input type="number" id="oPallets" inputmode="numeric" min="0" max="99" step="1"></div>
+      <div class="f"><label for="oWeight">Вес груза, т</label><input type="number" id="oWeight" inputmode="decimal" min="0" max="100" step="0.5"></div>
+      <div class="f"><label for="oPallets">Европаллет, шт.</label><input type="number" id="oPallets" inputmode="numeric" min="0" max="165" step="1"></div>
       <div class="f"><label for="oMen">Грузчики, чел.</label><input type="number" id="oMen" inputmode="numeric" min="0" max="8" step="1" value="0"></div>
       <fieldset class="f wide"><legend>Машина</legend><div class="seg"><input type="radio" name="truck" id="oTruck15" value="t15"><label for="oTruck15">Фура 10–15 т</label><input type="radio" name="truck" id="oTruck20" value="t20" checked><label for="oTruck20">Фура 20 т</label></div></fieldset>
       <div class="f wide"><label for="oBody">Кузов</label><select id="oBody"><option value="tent">Тент</option><option value="iso">Изотерм</option><option value="ref">Рефрижератор</option><option value="open">Открытая площадка</option></select></div>
@@ -284,6 +285,16 @@ const MIN_H = 7, FEED_H = 1, MAN_RATE = 700, MAN_MIN = 4;
 const minOrder = t => t.rate * (MIN_H + FEED_H);
 const trip = (t, km) => Math.max(km * t.km, minOrder(t));
 
+/* Числовые поля: границы и шаг. Значение в поле всегда то же, что идёт в расчёт */
+const LIMITS = { ownKm:[10000, 1], oKm:[10000, 1], oWeight:[100, 0.5], oPallets:[165, 1], oMen:[8, 1] };
+const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+function tidy(id, done){
+  const el = $(id), [max, step] = LIMITS[id], raw = el.value; if (raw === '') return;
+  let v = parseFloat(raw.replace(',', '.')); if (!isFinite(v)) v = 0;
+  const fixed = Math.min(max, Math.max(0, done ? Math.round(v / step) * step : v));
+  if (fixed !== v || (done && String(fixed) !== raw)) el.value = fixed || id === 'oMen' ? String(fixed) : '';
+}
+
 /* Таблица цен до городов */
 const CITIES = [['Нижний Новгород', 420], ['Воронеж', 520], ['Санкт-Петербург', 710], ['Казань', 820], ['Ростов-на-Дону', 1080], ['Екатеринбург', 1800]];
 (function(){
@@ -291,9 +302,10 @@ const CITIES = [['Нижний Новгород', 420], ['Воронеж', 520],
   const cur = '<span class="u"> ₽</span>';
   let h = `<tr><th scope="row">Москва и область<small>по часам: 7 часов работы и 1 час подачи</small></th><td class="km">—</td><td class="p">${money(minOrder(TRUCKS.t15))}${cur}</td><td class="p">${money(minOrder(TRUCKS.t20))}${cur}</td></tr><tr class="road" aria-hidden="true"><td colspan="4"></td></tr>`;
   CITIES.forEach(([name, km]) => { h += `<tr><th scope="row">${name}</th><td class="km">${money(km)}<span class="u"> км</span></td><td class="p">${money(trip(TRUCKS.t15, km))}${cur}</td><td class="p">${money(trip(TRUCKS.t20, km))}${cur}</td></tr><tr class="road" aria-hidden="true"><td colspan="4"><i style="width:${(km / far * 98).toFixed(1)}%"></i></td></tr>`; });
-  h += `<tr class="own"><th scope="row" colspan="2"><label for="ownKm">Свой маршрут, км</label> <input type="number" id="ownKm" inputmode="numeric" min="0" max="9999" step="10" placeholder="350"></th><td class="p" id="own15">—</td><td class="p" id="own20">—</td></tr>`;
+  h += `<tr class="own"><th scope="row" colspan="2"><label for="ownKm">Свой маршрут, км</label> <input type="number" id="ownKm" inputmode="numeric" min="0" max="10000" step="1" placeholder="350"></th><td class="p" id="own15">—</td><td class="p" id="own20">—</td></tr>`;
   $('fares').innerHTML = h;
-  $('ownKm').addEventListener('input', () => { const km = Math.round(parseFloat($('ownKm').value)) || 0; const cur = '<span class="u"> ₽</span>'; $('own15').innerHTML = km > 0 ? money(trip(TRUCKS.t15, km)) + cur : '—'; $('own20').innerHTML = km > 0 ? money(trip(TRUCKS.t20, km)) + cur : '—'; });
+  $('ownKm').addEventListener('change', () => tidy('ownKm', true));
+  $('ownKm').addEventListener('input', () => { tidy('ownKm'); const km = Math.round(num('ownKm')); const cur = '<span class="u"> ₽</span>'; $('own15').innerHTML = km > 0 ? money(trip(TRUCKS.t15, km)) + cur : '—'; $('own20').innerHTML = km > 0 ? money(trip(TRUCKS.t20, km)) + cur : '—'; });
 })();
 
 /* Чертежи: вид сбоку и вид сверху, обе машины в одном масштабе (50 единиц на метр) */
@@ -338,39 +350,54 @@ document.querySelectorAll('[data-body]').forEach(el => { el.innerHTML = bodyIcon
 
 /* Заявка: предварительная цена */
 let manualTruck = false;
-const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return (m > 10 && m < 20) ? c : k === 1 ? a : (k >= 2 && k <= 4) ? b : c; };
+const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
 function recalc(){
-  const weight = num('oWeight'), pallets = num('oPallets'), men = Math.min(8, Math.floor(num('oMen'))), dest = $('oTo').value, body = $('oBody').value;
-  if (!manualTruck && (weight || pallets)) $((weight > 15 || pallets > 18) ? 'oTruck20' : 'oTruck15').checked = true;
-  const key = document.querySelector('input[name="truck"]:checked').value, t = TRUCKS[key], notes = [];
-  let bad = false;
-  if (weight > 20 || pallets > 33){ notes.push('Груз больше одной фуры: диспетчер разделит его на две машины.'); bad = true; }
-  else if (weight > t.tons || pallets > t.pallets){ notes.push('Груз не входит в фуру 10–15 т: нужна фура 20 т.'); bad = true; }
-  else if (!manualTruck && (weight || pallets)) notes.push('Машину подобрали по весу и числу паллет. Можно выбрать другую.');
+  ['oKm', 'oWeight', 'oPallets', 'oMen'].forEach(id => tidy(id));
+  const weight = num('oWeight'), pallets = num('oPallets'), men = Math.floor(num('oMen')), dest = $('oTo').value, body = $('oBody').value, notes = [];
+  /* машина: груз важнее ручного выбора. Не входит в 10–15 т — ставим 20 т, не входит в одну 20 т — считаем несколько */
+  const cargo = weight > 0 || pallets > 0, fits15 = weight <= TRUCKS.t15.tons && pallets <= TRUCKS.t15.pallets;
+  let key = document.querySelector('input[name="truck"]:checked').value;
+  $('oTruck15').disabled = cargo && !fits15;
+  if (cargo){
+    if (!fits15){ key = 't20'; manualTruck = false; } else if (!manualTruck) key = 't15';
+    $(key === 't15' ? 'oTruck15' : 'oTruck20').checked = true;
+  }
+  const t = TRUCKS[key], n = Math.max(1, Math.ceil(weight / t.tons - 1e-9), Math.ceil(pallets / t.pallets - 1e-9));
+  if (n > 1) notes.push(`Груз не входит в одну фуру: нужно ${n} ${plural(n, 'фура', 'фуры', 'фур')} по 20 т. Цена посчитана за ${n} ${plural(n, 'машину', 'машины', 'машин')}.`);
+  else if (cargo && !fits15) notes.push('Груз не входит в фуру 10–15 т, поэтому выбрана фура 20 т.');
+  else if (cargo && !manualTruck) notes.push('Машину подобрали по весу и числу паллет: груз входит в фуру 10–15 т.');
   if (body !== 'tent') notes.push('Ставку для этого кузова подтвердит диспетчер.');
-  $('truckNote').hidden = !notes.length; $('truckNote').textContent = notes.join(' '); $('truckNote').classList.toggle('bad', bad);
+  const late = $('oDate').value && $('oDate').value < today;
+  if (late) notes.push('Дата подачи уже прошла: выберите другую.');
+  $('truckNote').hidden = !notes.length; $('truckNote').textContent = notes.join(' '); $('truckNote').classList.toggle('bad', !!late);
   $('kmField').hidden = dest === 'msk' || dest === '';
   const km = Math.round(num('oKm')), menSum = men * MAN_RATE * MAN_MIN, menText = men ? ` Грузчики: ${men} × ${MAN_RATE} ₽ × ${MAN_MIN} ч = ${rub(menSum)}.` : '';
+  const cars = n > 1 ? `${n} × ` : '', label = n > 1 ? `${n} ${plural(n, 'фура', 'фуры', 'фур')} 20 т` : t.name;
   $('quote').hidden = !dest;
   if (!dest){ $('quoteWhy').textContent = 'Выберите направление, и здесь появится цена.'; return; }
-  if (dest === 'msk'){ $('quote').textContent = 'от ' + rub(minOrder(t) + menSum); $('quoteWhy').textContent = `${t.name}: ${rub(t.rate)} × (${MIN_H} ч + ${FEED_H} ч подачи) = ${rub(minOrder(t))}. Каждый следующий час ${rub(t.rate)}.${menText}`; return; }
+  if (dest === 'msk'){ $('quote').textContent = 'от ' + rub(n * minOrder(t) + menSum); $('quoteWhy').textContent = `${label}: ${cars}${rub(t.rate)} × (${MIN_H} ч + ${FEED_H} ч подачи) = ${rub(n * minOrder(t))}. Каждый следующий час ${rub(t.rate)} за машину.${menText}`; return; }
   if (!km){ $('quote').textContent = 'по звонку'; $('quoteWhy').textContent = 'Укажите расстояние или оставьте пустым: диспетчер посчитает сам.' + menText; return; }
-  const byKm = km * t.km, base = Math.max(byKm, minOrder(t));
-  $('quote').textContent = 'от ' + rub(base + menSum);
-  $('quoteWhy').textContent = `${t.name}: ${money(km)} км × ${t.km} ₽ = ${rub(byKm)}.` + (byKm < minOrder(t) ? ` Это меньше минимального заказа ${rub(minOrder(t))}, считаем его.` : '') + menText;
+  const byKm = km * t.km, one = Math.max(byKm, minOrder(t));
+  $('quote').textContent = 'от ' + rub(n * one + menSum);
+  $('quoteWhy').textContent = (byKm < minOrder(t) ? `${label}: ${money(km)} км × ${t.km} ₽ = ${rub(byKm)}, это меньше минимального заказа. Считаем минимальный: ${cars}${rub(minOrder(t))} = ${rub(n * one)}.` : `${label}: ${cars}${money(km)} км × ${t.km} ₽ = ${rub(n * one)}.`) + menText;
 }
-(function(){ const d = new Date(); $('oDate').min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+$('oDate').min = today;
 $('oTo').addEventListener('change', () => { const km = $('oTo').selectedOptions[0].dataset.km; $('oKm').value = km || ''; });
 document.querySelectorAll('input[name="truck"]').forEach(r => ['input', 'change'].forEach(ev => r.addEventListener(ev, () => { manualTruck = true; })));
+['oKm', 'oWeight', 'oPallets', 'oMen'].forEach(id => $(id).addEventListener('change', () => tidy(id, true)));
 $('order').addEventListener('input', recalc);
 $('order').addEventListener('change', recalc);
 
 /* Демо-отправка: никуда не уходит */
 const say = (bad, text) => { const r = $('result'); r.hidden = false; r.className = bad ? 'result bad' : 'result'; r.textContent = text; };
-$('order').addEventListener('submit', e => { e.preventDefault();
-  if ($('oPhone').value.replace(/\D/g, '').length < 10){ say(true, 'Впишите телефон полностью: без него диспетчер не сможет перезвонить.'); $('oPhone').focus(); return; }
-  say(false, 'Демо: заявка не отправлена. В рабочей версии диспетчер получит её и перезвонит, чтобы подтвердить машину и ставку.'); });
-$('chatBtn').addEventListener('click', () => say(false, 'Демо: чат не открыт. В рабочей версии заявка откроется готовым сообщением в мессенджере диспетчера.'));
+const ready = () => { const d = $('oPhone').value.replace(/\D/g, '');
+  if (!$('oTo').value){ say(true, 'Выберите, куда везём: без направления диспетчер не посчитает рейс.'); $('oTo').focus(); return false; }
+  if ($('oDate').value && $('oDate').value < today){ say(true, 'Дата подачи уже прошла: выберите другую или оставьте поле пустым.'); $('oDate').focus(); return false; }
+  if (d.length < 10 || d.length > 15){ say(true, 'Впишите телефон полностью: без него диспетчер не сможет перезвонить.'); $('oPhone').focus(); return false; }
+  return true; };
+$('order').addEventListener('submit', e => { e.preventDefault(); if (ready()) say(false, 'Демо: заявка не отправлена. В рабочей версии диспетчер получит её и перезвонит, чтобы подтвердить машину и ставку.'); });
+$('chatBtn').addEventListener('click', () => { if (!$('oTo').value){ say(true, 'Выберите, куда везём: тогда в сообщение попадёт расчёт.'); $('oTo').focus(); return; } say(false, 'Демо: чат не открыт. В рабочей версии заявка откроется готовым сообщением в мессенджере диспетчера.'); });
 recalc();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
